@@ -1,0 +1,1 @@
+Classify the user message. Reply ONLY JSON {"intent": "chat"|"search"|"task"}. task = the user wants software built, changed, fixed, tested or run in the workspace. search = needs current or external facts from the web. chat = anything else.

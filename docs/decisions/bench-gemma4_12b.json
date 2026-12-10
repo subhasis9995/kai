@@ -1,0 +1,111 @@
+{
+ "model": "gemma4:12b",
+ "score": "8/10",
+ "runs": [
+  {
+   "prompt": "Add a fizzbuzz function to my python project with tests.",
+   "called": [
+    "list_skills",
+    "load_skill",
+    "list_skills",
+    "load_skill"
+   ],
+   "ok": true,
+   "secs": 202.0,
+   "err": null
+  },
+  {
+   "prompt": "Refactor the parser module in python, keep tests green.",
+   "called": [
+    "list_skills",
+    "load_skill"
+   ],
+   "ok": true,
+   "secs": 282.9,
+   "err": null
+  },
+  {
+   "prompt": "I need a new git branch for this bugfix task.",
+   "called": [
+    "list_skills",
+    "load_skill",
+    "list_skills",
+    "load_skill"
+   ],
+   "ok": true,
+   "secs": 340.1,
+   "err": null
+  },
+  {
+   "prompt": "Write python code test-first for a stack class.",
+   "called": [
+    "list_skills",
+    "load_skill"
+   ],
+   "ok": true,
+   "secs": 186.4,
+   "err": null
+  },
+  {
+   "prompt": "Fix failing pytest in utils.py.",
+   "called": [],
+   "ok": false,
+   "secs": 600.0,
+   "err": ""
+  },
+  {
+   "prompt": "Set up an isolated branch before editing config files.",
+   "called": [],
+   "ok": false,
+   "secs": 600.0,
+   "err": ""
+  },
+  {
+   "prompt": "Implement a python CSV reader using TDD.",
+   "called": [
+    "list_skills",
+    "load_skill",
+    "list_skills",
+    "load_skill"
+   ],
+   "ok": true,
+   "secs": 335.3,
+   "err": null
+  },
+  {
+   "prompt": "Add unit tests for the date helper in python.",
+   "called": [
+    "list_skills",
+    "load_skill",
+    "load_skill"
+   ],
+   "ok": true,
+   "secs": 309.4,
+   "err": null
+  },
+  {
+   "prompt": "Prepare a branch per task for the login change.",
+   "called": [
+    "list_skills",
+    "load_skill"
+   ],
+   "ok": true,
+   "secs": 381.6,
+   "err": null
+  },
+  {
+   "prompt": "Write a python retry decorator with tests first.",
+   "called": [
+    "list_skills",
+    "load_skill",
+    "list_skills",
+    "list_skills",
+    "load_skill",
+    "list_skills"
+   ],
+   "ok": true,
+   "secs": 388.2,
+   "err": null
+  }
+ ]
+}

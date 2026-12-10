@@ -1,0 +1,354 @@
+<title>HDFCBANK Review</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: freshness card, quick health check, then plain-language cards, verdict last. Ledger-style numbers in mono. */
+:root{--bg:#f4f6f8;--card:#ffffff;--fg:#17202a;--muted:#5b6773;--line:#dde3e9;--accent:#1f4fbf;--view:#eef3ff;
+--good:#0f7a43;--goodbg:#e2f4ea;--warn:#8f5f00;--warnbg:#fff1d0;--bad:#b3261e;--badbg:#fde7e5;--neu:#5b6773;--neubg:#eceff2;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--card:#171c23;--fg:#e7ebef;--muted:#9aa6b2;--line:#28313b;--accent:#8aa9ff;--view:#1b2538;
+--good:#5fd39a;--goodbg:#10301f;--warn:#f0c15a;--warnbg:#382d0c;--bad:#ff8f86;--badbg:#3a1613;--neu:#9aa6b2;--neubg:#232a33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1318;--card:#171c23;--fg:#e7ebef;--muted:#9aa6b2;--line:#28313b;--accent:#8aa9ff;--view:#1b2538;
+--good:#5fd39a;--goodbg:#10301f;--warn:#f0c15a;--warnbg:#382d0c;--bad:#ff8f86;--badbg:#3a1613;--neu:#9aa6b2;--neubg:#232a33;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);padding-inline:16px}
+main{max-width:900px;margin:0 auto;padding-block:24px 56px;display:grid;gap:14px}
+h1{font-size:1.7rem;line-height:1.2;margin:0;text-wrap:balance}
+h3{font-size:.95rem;margin:14px 0 4px}
+.sub{color:var(--muted);font-size:.88rem;margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.card h2{font-size:1.05rem;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;text-wrap:balance}
+.simple{margin:0 0 10px;font-weight:500}
+.view{background:var(--view);border-radius:8px;padding:10px 12px;margin:12px 0 0;font-size:.95rem}
+.view b{color:var(--accent)}
+.tag,.pill{font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.good{background:var(--goodbg);color:var(--good)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}.neu{background:var(--neubg);color:var(--neu)}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.kv div{background:var(--bg);border-radius:8px;padding:8px 10px;min-width:0}
+.kv b{display:block;font:500 1rem var(--mono);font-variant-numeric:tabular-nums}.kv span{font-size:.74rem;color:var(--muted)}
+.health{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.health div{background:var(--bg);border-radius:8px;padding:10px;min-width:0}
+.health strong{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem}
+.health span.t{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em}
+table.yoy td,table.yoy th{text-align:right;min-width:78px}table.yoy td:first-child,table.yoy th:first-child{text-align:left;min-width:140px}
+.yoy td b{display:block;font-family:var(--mono);font-weight:500}
+.yoy td small{display:block;font-size:.68rem;color:var(--muted);line-height:1.3}
+.yoy td em{display:block;font-style:normal;font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.yoy td.good{background:var(--goodbg);color:var(--good)}.yoy td.warn{background:var(--warnbg);color:var(--warn)}.yoy td.bad{background:var(--badbg);color:var(--bad)}.yoy td.neu{background:var(--neubg);color:var(--neu)}
+.yoy td.good small,.yoy td.warn small,.yoy td.bad small,.yoy td.neu small{color:inherit;opacity:.8}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:.78rem}
+.tl{list-style:none;padding-left:14px;border-left:2px solid var(--line);margin-left:5px}
+.tl li{position:relative}.tl li::before{content:"";position:absolute;left:-20px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.tl li.up::before{background:var(--good)}.tl li.down::before{background:var(--bad)}
+.m{color:var(--muted);font-size:.84rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.verdict{border:2px solid var(--accent)}
+.big{font:600 1.6rem var(--sans);color:var(--accent)}
+.score{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:12px 0}
+.score b{font-family:var(--mono);font-weight:500}
+.bar{grid-column:1/-1;height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:6px}.bar i{display:block;height:100%;background:var(--accent)}
+</style>
+
+<main>
+<header>
+<h1>HDFC Bank (HDFCBANK)</h1>
+<p class="sub">NSE/BSE &middot; as of 7 Oct 2026 &middot; refreshed with today's RBI decision and market data &middot; prices move daily, re-check before acting</p>
+</header>
+
+<section class="card" id="fresh">
+<h2>0. Data freshness <span class="tag good">Mostly fresh</span></h2>
+<p class="simple">In simple words: how up-to-date each number on this page is.</p>
+<div class="wrap"><table>
+<tr><th>Item</th><th>Value</th><th>As of</th><th>Source</th><th>Fresh?</th></tr>
+<tr><td>Share price</td><td>₹705</td><td>7 Oct 2026</td><td>Screener.in, market report</td><td><span class="pill good">Fresh</span></td></tr>
+<tr><td>Latest results</td><td>Q1 FY27 (Apr-Jun 2026)</td><td>Filed July 2026</td><td>Swastika, Angel One, DSIJ</td><td><span class="pill good">Latest</span></td></tr>
+<tr><td>Yearly numbers</td><td>FY26 (to Mar 2026)</td><td>Fetched 7 Oct 2026</td><td>Screener.in</td><td><span class="pill good">Fresh</span></td></tr>
+<tr><td>RBI interest rate (repo)</td><td>Raised 0.25 point to 5.50%</td><td>7 Oct 2026</td><td>Upstox live blog</td><td><span class="pill good">Fresh</span></td></tr>
+<tr><td>Crude oil (Brent)</td><td>about $101 a barrel</td><td>7 Oct 2026</td><td>Trading Economics snippet</td><td><span class="pill good">Fresh</span></td></tr>
+<tr><td>CEO successor</td><td>None named yet; CEO leaves 26 Oct</td><td>Checked 7 Oct 2026</td><td>Business Today, Outlook Business</td><td><span class="pill warn">Check daily</span></td></tr>
+<tr><td>RBI follow-up on MSRDC deposits</td><td>Not found</td><td>-</td><td>-</td><td><span class="pill warn">Unknown</span></td></tr>
+<tr><td>Peer table</td><td>Undated blog table</td><td>Date unknown</td><td>Blog</td><td><span class="pill warn">Low trust</span></td></tr>
+<tr><td>5-year average P/E, provision coverage</td><td>Not found</td><td>-</td><td>-</td><td><span class="pill bad">Missing</span></td></tr>
+</table></div>
+<p class="m">Next events: new CEO name and RBI approval (before or after 26 Oct); Q2 FY27 results expected mid-October (date not confirmed). Verdict can change after them. Price levels are good for about a day, the rest for about a week.</p>
+<p class="m">Data warning: the Screener page also showed a "Sep 2026" quarter and a 34% loan-to-deposit ratio. Neither can be right (Q2 results are not out), so they were dropped.</p>
+<div class="view"><b>Our view:</b> the key facts are fresh. The two big unknowns, who the next CEO is and what RBI does about the deposit practice, are exactly why we are not buying yet.</div>
+</section>
+
+<section class="card" id="health">
+<h2>Quick health check <span class="tag warn">Strong bank, bad management year</span></h2>
+<p class="simple">In simple words: the bank is healthy and cheap, but it has no CEO lined up and its profit margin is shrinking.</p>
+<div class="health">
+<div><strong>Loan growth <span class="pill good">Strong</span></strong><span class="t">Loans up 15.4% in the year to June 2026.</span></div>
+<div><strong>Deposit growth <span class="pill good">Strong</span></strong><span class="t">Customer deposits up 14.7%.</span></div>
+<div><strong>Profit growth <span class="pill warn">OK</span></strong><span class="t">Profit up 7.9% in FY26 and 5% in Apr-Jun 2026. Slowing.</span></div>
+<div><strong>Bad loans <span class="pill good">Strong</span></strong><span class="t">Only 1.17% of loans are bad. Falling.</span></div>
+<div><strong>Safety cushion <span class="pill good">Strong</span></strong><span class="t">Capital is 19.6% of risky assets. Well above the rule.</span></div>
+<div><strong>Profit margin on loans <span class="pill bad">Weak</span></strong><span class="t">Lowest since the 2023 merger (3.26%). Falling.</span></div>
+<div><strong>Price (valuation) <span class="pill good">Strong</span></strong><span class="t">Cheaper than ICICI and Kotak; 31% below yearly high.</span></div>
+<div><strong>Management and governance <span class="pill bad">Weak</span></strong><span class="t">Chairman quit, executives fined, CEO leaving, no successor.</span></div>
+<div><strong>World events <span class="pill bad">Weak</span></strong><span class="t">War, $100 crude, falling market, foreign selling.</span></div>
+</div>
+</section>
+
+<section class="card" id="snapshot">
+<h2>1. Snapshot <span class="tag bad">Near 52-week low</span></h2>
+<p class="simple">In simple words: India's biggest private bank, down almost a third this year because of leadership and governance worries.</p>
+<div class="kv">
+<div><b>₹705</b><span>Price, 7 Oct 2026</span></div>
+<div><b>₹10.87 lakh cr</b><span>Market cap</span></div>
+<div><b>₹682 - 1,020</b><span>52-week low - high</span></div>
+<div><b>0 / 39.4 / 43.4%</b><span>Promoter / foreign funds / Indian funds (latest on Screener, period label unverified)</span></div>
+</div>
+<ul>
+<li>Merged with its parent HDFC Ltd in 2023, which doubled its size and added a big home-loan book.</li>
+<li>No promoter owns it. Big funds own it, so their buying and selling moves the price directly.</li>
+<li>Down about 27-31% in 2026, one of the worst Nifty stocks of the year.</li>
+</ul>
+<div class="view"><b>Our view:</b> the fall comes from people-and-governance news, not from the bank running badly.</div>
+</section>
+
+<section class="card" id="business">
+<h2>2. Business quality <span class="tag good">Strong</span></h2>
+<p class="simple">In simple words: a very large, trusted bank with cheap deposits and fast-growing loans.</p>
+<ul>
+<li><b>Size:</b> loans ₹30.61 lakh cr, deposits ₹31.71 lakh cr (30 Jun 2026). About 15% of all bank loans in India.</li>
+<li><b>Cheap money from savers:</b> current and savings account money (CASA) ₹10.25 lakh cr, up 9.4%.</li>
+<li><b>Merger working:</b> home loans sanctioned in 2-3 days; most linked to a HDFC Bank savings account.</li>
+<li><b>Weak spot:</b> loan growth (15.4%) trails ICICI's 18%, and the margin keeps shrinking.</li>
+</ul>
+<div class="view"><b>Our view:</b> one of the best banking franchises in India. Leadership noise does not change that.</div>
+</section>
+
+<section class="card" id="fundamentals">
+<h2>3. Fundamentals: year by year <span class="tag warn">Growing, slowing</span></h2>
+<p class="simple">In simple words: profit has nearly tripled in 6 years, but growth has slowed to 8% a year and the bank now spends more of each ₹100 earned on paying for money.</p>
+<div class="legend"><span class="pill good">Good</span><span class="pill warn">So-so</span><span class="pill bad">Poor</span><span class="pill neu">Merger year</span><span class="m">Each box shows the % change from the year before. Under it: the actual amount. Cost and borrowing boxes are judged against revenue and profit growth.</span></div>
+<div class="wrap"><table class="yoy" id="yoy"></table></div>
+<p class="m">Source: Screener.in consolidated, 7 Oct 2026. Years end in March (FY26 = Apr 2025 to Mar 2026). FY24 includes the HDFC Ltd merger from July 2023, so FY24 changes are shown grey and are not comparable. Compare FY25 and FY26 for a fair read. Percent changes calculated from the Screener figures. "Revenue" is Screener's figure for money earned on loans and investments. Other costs include staff, branches and provisions for bad loans.</p>
+<h3>What the table tells us</h3>
+<ul>
+<li><b>Profit:</b> ₹27,296 cr (FY20) to ₹79,219 cr (FY26), up 190%. But growth slowed: +41.8% in the merger year, +12.2% in FY25, +7.9% in FY26.</li>
+<li><b>Revenue grew only 3.6% in FY26</b> after 18.6% in FY25. The bank has been slowing loans to fix its loan-to-deposit balance.</li>
+<li><b>Cost of money:</b> interest paid was about 43% of revenue in FY22 and about 53% in FY26. In FY26 it rose 0.9% against revenue up 3.6%, so this improved slightly. The earlier jump is why margins are thin.</li>
+<li><b>Profit per share (EPS)</b> grew just 6.8% in FY26. It lags profit growth since the merger because more shares were issued.</li>
+<li><b>Deposits:</b> ₹31.0 lakh cr, up 14.3%. Steady and strong.</li>
+<li><b>Borrowings fell</b> 13.1% (FY25) and 7.3% (FY26) as the bank replaces borrowed money with deposits. Good sign.</li>
+<li><b>Dividend:</b> 31% of profit paid out in FY26, up from 5% in FY20. Yield 1.83%.</li>
+<li><b>Latest quarter (Apr-Jun 2026):</b> profit ₹19,060 cr (+5%), interest income (NII) ₹33,534 cr (+7%). Margin 3.26% of assets, down 0.12 point from the last quarter, the lowest since the merger (it was 3.54% in Mar 2025). Stock fell 4.5-5.5% that week.</li>
+<li><b>ROE 13.6%:</b> earns about ₹13.6 on every ₹100 of owners' money. Decent, below ICICI's roughly 17% (another source quotes 16.5% for HDFC, Screener's figure is used).</li>
+</ul>
+<div class="view"><b>Our view:</b> still a solid compounder, but the days of 15-20% profit growth are over for now. Expect 8-12% until margins recover. The margin trend is the number to watch.</div>
+</section>
+
+<section class="card" id="balance">
+<h2>4. Balance sheet health <span class="tag good">Sound, loan-to-deposit still tight</span></h2>
+<p class="simple">In simple words: very few bad loans and a big safety cushion. The bank lends a little too much of what it collects.</p>
+<div class="kv">
+<div><b>1.17%</b><span>Bad loans (gross NPA), Jun 2026. Was 1.40% a year ago</span></div>
+<div><b>₹12,357 cr</b><span>Bad loans after provisions (net NPA)</span></div>
+<div><b>19.57%</b><span>Safety cushion (capital adequacy)</span></div>
+<div><b>95.8%</b><span>Loans as % of deposits, Jun 2026</span></div>
+</div>
+<ul>
+<li>Bad loans are low and falling. <span class="pill good">Strong</span></li>
+<li>Capital cushion far above the regulatory minimum. <span class="pill good">Strong</span></li>
+<li>Loans as a share of deposits fell from 110.5% (Dec 2023) to 95.8%, but the bank wants 85-90%. In the last year loans grew 15.4% and deposits 14.7%, so progress has stalled. <span class="pill warn">So-so</span></li>
+<li>Deposits ₹31.0 lakh cr, borrowings ₹5.88 lakh cr, reserves ₹5.85 lakh cr (Mar 2026).</li>
+<li>Screener flags "contingent liabilities" of ₹35.6 lakh cr. For a bank this is mostly guarantees and derivatives, normal. Not read as a warning.</li>
+<li>Provision coverage (how much is set aside against bad loans): <b>not found</b>. <span class="pill bad">Missing</span></li>
+</ul>
+<div class="view"><b>Our view:</b> no danger signs. This is the strongest part of the bank.</div>
+</section>
+
+<section class="card" id="valuation">
+<h2>5. Valuation <span class="tag good">Cheap</span></h2>
+<p class="simple">In simple words: you pay ₹13.8 for every ₹1 of yearly profit. ICICI costs ₹18 and Kotak ₹20.</p>
+<div class="kv">
+<div><b>13.8</b><span>P/E (price vs yearly profit)</span></div>
+<div><b>1.81</b><span>P/B (price vs book value ₹390)</span></div>
+<div><b>1.83%</b><span>Dividend yield</span></div>
+<div><b>₹1,022</b><span>Average target of 49 analysts</span></div>
+</div>
+<div class="wrap"><table>
+<tr><th>Bank (undated blog table, low trust)</th><th>P/E</th><th>P/B</th></tr>
+<tr><td>HDFC Bank</td><td>14.2</td><td>1.86</td></tr>
+<tr><td>Axis Bank</td><td>14.1</td><td>1.76</td></tr>
+<tr><td>ICICI Bank</td><td>18.3</td><td>2.75</td></tr>
+<tr><td>Kotak Bank</td><td>20.4</td><td>2.22</td></tr>
+</table></div>
+<ul>
+<li>Brokers: Jefferies Buy ₹1,050, Bernstein ₹1,150, Haitong ₹990, Nomura ₹950. They stayed positive through the fall; that is a view, not a promise.</li>
+<li>Own 5-year average P/E: <b>not found</b>. Peer table is from a blog, so low trust.</li>
+<li>Cheap for a reason: leaderless and under a governance cloud. The discount can stay until that clears.</li>
+</ul>
+<div class="view"><b>Our view:</b> cheap and getting cheaper. The price already includes a lot of bad news, but not the answer to "who is the next CEO".</div>
+</section>
+
+<section class="card" id="timeline">
+<h2>6. Last 2 years: ups and downs <span class="tag warn">Peak to slump</span></h2>
+<p class="simple">In simple words: record high in 2025, then a run of governance shocks and a margin squeeze in 2026.</p>
+<p class="m">Prices before Aug 2025 look about double today's because of a 1:1 bonus issue (inference; not confirmed in the sources).</p>
+<ul class="tl">
+<li class="down"><b>Jan 2025</b> Profit up only 2.2% to ₹16,736 cr; loans grew just 3%; bad loans rose to 1.42%. The bank was slowing loans on purpose.</li>
+<li class="up"><b>Apr 2025</b> Profit ₹17,616 cr (+6.7%), dividend ₹22 a share, all-time high around ₹1,971 (pre-bonus price).</li>
+<li class="up"><b>Oct 2025</b> Profit ₹18,641 cr (+10.8%); loans at 98% of deposits; fresh 52-week high about ₹1,020 (post-bonus).</li>
+<li class="down"><b>28 Nov 2025</b> RBI fined it ₹91 lakh for KYC, outsourcing and loan-rate rule lapses. Small money, but a signal.</li>
+<li class="down"><b>18 Mar 2026</b> Part-time chairman Atanu Chakraborty quit, saying "happenings and practices" at the bank clashed with his values. Stock fell sharply.</li>
+<li class="down"><b>9 Jun 2026</b> Stock down 26% for the year.</li>
+<li class="up"><b>Jun 2026</b> An independent legal review found no systemic wrongdoing. Ex-Chief Election Commissioner Rajiv Kumar named new part-time chairman. Early-July business update beat estimates; stock up about 3%.</li>
+<li class="down"><b>Jul 2026</b> Apr-Jun results: margin at post-merger low. Stock fell 4.5-5.5%.</li>
+<li class="down"><b>Aug 2026</b> Internal probe found ₹35-45 crore of extra interest on deposits from MSRDC (a Maharashtra road body) routed through vendors to get around rate limits. Board called it "business overreach" and fined the CEO, CFO and retail-loans head ₹1 lakh each. A US class-action suit alleges misleading disclosures. 75-plus Dubai investors claim $13.5 million losses on products the bank sold.</li>
+<li class="down"><b>29 Aug 2026</b> CEO Sashidhar Jagdishan said he will not seek another term; leaves 26 Oct 2026. Stock hit a 52-week low.</li>
+<li class="down"><b>7 Oct 2026</b> RBI raised rates 0.25 point. Market fell before the announcement.</li>
+</ul>
+<div class="view"><b>Our view:</b> a leadership problem, not a loan problem. Once a credible CEO is named, the worst of the uncertainty is out.</div>
+</section>
+
+<section class="card" id="management">
+<h2>7. Management and governance <span class="tag bad">Red flags</span></h2>
+<p class="simple">In simple words: the top seat is about to be empty, and there are open questions over how the bank raised some deposits.</p>
+<ul>
+<li><b>CEO:</b> Sashidhar Jagdishan (CEO since Oct 2020) leaves 26 Oct 2026. The board tried to change his mind. His reason was not stated. No successor or interim named. RBI must approve the next CEO.</li>
+<li><b>Chairman:</b> Rajiv Kumar, part-time. The earlier chairman quit citing ethics.</li>
+<li><b>CFO:</b> Srinivasan Vaidyanathan was fined ₹1 lakh and warned in the MSRDC matter.</li>
+<li><b>Open issues:</b> MSRDC deposit practice (possible RBI follow-up), US class action, Dubai investor complaints, repeated small RBI penalties.</li>
+<li><b>Positives:</b> the legal review found no systemic wrongdoing; the board acted against senior executives; bad loans and capital are healthy; a 2024 SEBI case was settled.</li>
+<li>CTO, deputy MD changes, insider trading: <b>not found</b>.</li>
+</ul>
+<div class="view"><b>Our view:</b> this is the main reason for HOLD instead of BUY. The money amounts are small, but the pattern (chairman exit, fines, CEO exit) needs a clean answer.</div>
+</section>
+
+<section class="card" id="outside">
+<h2>8. Outside forces <span class="tag bad">Headwinds</span></h2>
+<p class="simple">In simple words: a falling market and foreign selling hurt the share. The rate hike may actually help the bank's margin.</p>
+<div class="wrap"><table>
+<tr><th>Event (date)</th><th>What it does to HDFC Bank</th><th>Good or bad</th><th>How big</th></tr>
+<tr><td><b>RBI hike to 5.50%, "calibrated tightening" (7 Oct 2026)</b></td><td>Banks reprice loans faster than deposits, so margin (which fell during rate cuts) should improve over 1-2 quarters. Costs: losses on bond holdings, slower loan demand, later more stress.</td><td><span class="pill warn">Mixed, leaning good</span></td><td>Medium</td></tr>
+<tr><td>US-Iran fighting, Hormuz shipping reduced. Brent about $101 on 7 Oct; $106-107 earlier this week; $93 on 21 Aug</td><td>Higher inflation, higher rates, weaker market mood. Indirect hit.</td><td><span class="pill bad">Bad</span></td><td>Medium</td></tr>
+<tr><td>Foreign selling; Sensex down 7 weeks in a row, about 6%</td><td>Foreign funds own about 39% of the bank, so their selling pushes the price down directly.</td><td><span class="pill bad">Bad</span></td><td>High</td></tr>
+<tr><td>Rupee near 96 per dollar (6 Oct close ₹96.42)</td><td>Little direct effect. Adds to inflation and foreign-exit worries.</td><td><span class="pill warn">Slightly bad</span></td><td>Low</td></tr>
+<tr><td>RBI scrutiny of deposit practices after MSRDC</td><td>Could mean a bigger penalty or limits on certain deposits.</td><td><span class="pill bad">Bad</span></td><td>Medium</td></tr>
+</table></div>
+<div class="view"><b>Our view:</b> the rate hike is the one outside event that helps the bank. It does not fix the governance questions.</div>
+</section>
+
+<section class="card" id="risks">
+<h2>9. Risks vs catalysts</h2>
+<p class="simple">In simple words: what could go wrong, and what could lift the price.</p>
+<div class="two">
+<div><b>Risks</b>
+<ul>
+<li>Weak or late CEO pick. Watch the board announcement before 26 Oct.</li>
+<li>RBI action on MSRDC deposits. Watch RBI press releases.</li>
+<li>Margin keeps falling. Watch Q2 against 3.26%.</li>
+<li>US lawsuit and Dubai claims grow.</li>
+<li>Crude above $110 and more foreign selling.</li>
+</ul></div>
+<div><b>Catalysts</b>
+<ul>
+<li>A respected CEO named and cleared by RBI.</li>
+<li>Margin recovers near 3.3% after the rate hike.</li>
+<li>Loans-to-deposits below 90% frees room for faster growth.</li>
+<li>Price gap to ICICI and Kotak closes.</li>
+<li>Calm after the MSRDC matter is closed.</li>
+</ul></div>
+</div>
+</section>
+
+<section class="card verdict" id="verdict">
+<h2>10. Expert verdict</h2>
+<div class="big">HOLD &middot; 6.8 / 10</div>
+<p class="m">Confidence: medium &middot; Horizon: 2-3 years. Not a BUY: governance scores 4 and the CEO seat is empty. Not a SELL: bad loans, capital and price are all healthy.</p>
+<ul>
+<li><b>If you do not own it:</b> wait until the new CEO is named and the Q2 result is out. Do not buy ahead of that.</li>
+<li><b>If you own it:</b> keep holding. Do not add and do not sell into the fall.</li>
+<li><b>Becomes a BUY if:</b> a credible CEO is named and RBI clears the name, Q2 margin holds at or above 3.2% (the rate hike should help), and RBI takes no new action on MSRDC. Or the price falls to about ₹640-650 with the business intact.</li>
+<li><b>Becomes a SELL if:</b> RBI imposes a major penalty or restriction, bad loans go above 1.6%, margin falls below 3.1%, or a close below ₹640 on bad news.</li>
+</ul>
+<h3>When to exit</h3>
+<ul>
+<li><b>Stop-loss:</b> about ₹640 on a closing basis (about 9% below ₹705 and 6% below the 52-week low). Rough level.</li>
+<li><b>Book profit:</b> trim at ₹900-1,000, near the 2025 high and broker targets of ₹950-1,050. Assumes a good CEO, steady margin and governance questions settled.</li>
+<li><b>Leave regardless of price if:</b> RBI restricts the bank, wider misconduct appears beyond MSRDC, RBI turns down CEO names more than once, bad loans jump, or margin falls two quarters running.</li>
+<li><b>Next review:</b> CEO announcement, Q2 FY27 results and any RBI action, whichever comes first.</li>
+</ul>
+<div class="score">
+<span>Business quality</span><b>8 / 10</b><div class="bar"><i style="width:80%"></i></div>
+<span>Growth</span><b>7 / 10</b><div class="bar"><i style="width:70%"></i></div>
+<span>Balance sheet and bad loans</span><b>7 / 10</b><div class="bar"><i style="width:70%"></i></div>
+<span>Valuation</span><b>8 / 10</b><div class="bar"><i style="width:80%"></i></div>
+<span>Management and governance</span><b>4 / 10</b><div class="bar"><i style="width:40%"></i></div>
+<span>Outside forces</span><b>4 / 10</b><div class="bar"><i style="width:40%"></i></div>
+</div>
+<div class="view"><b>Our view in one line:</b> a great bank at a cheap price with a bad management year. The cheap price is the reward for waiting; let the CEO question settle first.</div>
+<p class="m">Research aid built from public web data, not licensed investment advice. Valid for price levels about 1 day, for the rest about 1 week; re-run before acting. Gaps: 5-year average P/E, provision coverage, CTO or deputy MD news, RBI follow-up on MSRDC, Q2 FY27 numbers. Source conflicts: ROE 13.6% (Screener) vs 16.5% (blog); peer table is undated. Pre-Aug-2025 prices look doubled because of a likely bonus issue.</p>
+<p class="m">Sources: Screener.in (7 Oct 2026); Upstox live blog (RBI, 7 Oct 2026); Trading Economics and market reports (Brent, rupee, Sensex, 6-7 Oct 2026); Swastika, Angel One, DSIJ, Bajaj Broking (Q1 FY27); Outlook Business and Business Today (chairman exit, MSRDC, CEO exit, Mar-Aug 2026); Business Standard (Q3 FY25); Finology (Q4 FY25); Moneylife (RBI penalty Nov 2025); Free Press Journal, Benzinga (targets).</p>
+</section>
+</main>
+
+<script>
+(function(){
+var years=["FY20","FY21","FY22","FY23","FY24","FY25","FY26"];
+var D={
+ rev:[122189,128552,135936,170754,283649,336367,348615],
+ icost:[62137,59248,58584,77780,154139,183894,185491],
+ ocost:[45459,52457,56557,63042,174196,186974,203635],
+ np:[27296,31857,38151,46149,65446,73440,79219],
+ eps:[24.85,28.87,34.31,41.22,42.16,46.26,49.39],
+ dep:[1146207,1333721,1558003,1882663,2376887,2710898,3099638],
+ borr:[186834,177697,226966,256549,730615,634606,588485]
+};
+var share=D.icost.map(function(v,i){return v/D.rev[i]*100});
+var MERGER=4;
+function g(a,i){return (a[i]/a[i-1]-1)*100}
+function word(c){return c==="good"?"good":c==="warn"?"so-so":c==="bad"?"poor":"merger year"}
+function growthCls(x){return x>=12?"good":x>=5?"warn":"bad"}
+function costCls(x,r){return x<r?"good":x<=r+1?"warn":"bad"}
+function debtCls(x,b){return x<=0||x<b-1?"good":Math.abs(x-b)<=1?"warn":"bad"}
+function shareCls(d){return d<=-1?"good":d<1?"warn":"bad"}
+function amt(v,kind){
+ if(kind==="eps")return "₹"+v.toFixed(2);
+ if(kind==="pct")return v.toFixed(1)+"%";
+ return v>=100000?"₹"+(v/100000).toFixed(2)+" lakh cr":"₹"+v.toLocaleString("en-IN")+" cr";
+}
+var rows=[
+ {l:"Revenue (money earned)",a:D.rev,t:"growth",k:"amt"},
+ {l:"Interest paid (cost of money)",a:D.icost,t:"cost",k:"amt"},
+ {l:"Interest paid as % of revenue (point change)",a:share,t:"share",k:"pct"},
+ {l:"Other costs and bad-loan provisions",a:D.ocost,t:"cost",k:"amt"},
+ {l:"Net profit",a:D.np,t:"growth",k:"amt"},
+ {l:"Profit per share (EPS)",a:D.eps,t:"growth",k:"eps"},
+ {l:"Customer deposits",a:D.dep,t:"growth",k:"amt"},
+ {l:"Borrowings",a:D.borr,t:"debt",k:"amt"}
+];
+var h="<tr><th>Row</th>"+years.slice(1).map(function(y){return "<th>"+y+"</th>"}).join("")+"<th>6-year change</th></tr>";
+rows.forEach(function(r){
+ h+="<tr><td>"+r.l+"</td>";
+ for(var i=1;i<years.length;i++){
+  var x,c,main;
+  if(r.t==="share"){x=r.a[i]-r.a[i-1];c=shareCls(x);main=(x>=0?"▲ ":"▼ ")+Math.abs(x).toFixed(1)+" pt"}
+  else{
+   x=g(r.a,i);
+   c=r.t==="growth"?growthCls(x):r.t==="cost"?costCls(x,g(D.rev,i)):debtCls(x,g(D.np,i));
+   main=(x>=0?"▲ ":"▼ ")+Math.abs(x).toFixed(1)+"%";
+  }
+  if(i===MERGER)c="neu";
+  h+='<td class="'+c+'"><b>'+main+"</b><small>"+amt(r.a[i],r.k)+"</small><em>"+word(c)+"</em></td>";
+ }
+ var tot=r.t==="share"?r.a[6]-r.a[0]:(r.a[6]/r.a[0]-1)*100,tc;
+ var cg=function(a){return (Math.pow(a[6]/a[0],1/6)-1)*100},yr=r.t==="share"?0:cg(r.a);
+ if(r.t==="share")tc=shareCls(tot);
+ else if(r.t==="cost")tc=costCls(yr,cg(D.rev));
+ else if(r.t==="debt")tc=debtCls(yr,cg(D.np));
+ else tc=growthCls(yr);
+ tc="neu";
+ h+='<td class="'+tc+'"><b>'+(tot>=0?"▲ ":"▼ ")+Math.abs(tot).toFixed(r.t==="share"?1:0)+(r.t==="share"?" pt":"%")+"</b><small>"+(r.t==="share"?"FY20 to FY26":"incl. merger, ~"+yr.toFixed(1)+"% a year")+"</small><em>"+word(tc)+"</em></td></tr>";
+});
+document.getElementById("yoy").innerHTML=h;
+})();
+</script>

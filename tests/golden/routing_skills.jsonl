@@ -1,0 +1,16 @@
+{"id": "sk001", "text": "make me a skill that summarises my standup notes", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk002", "text": "create a skill for drafting polite follow-up emails", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk003", "text": "I want a new skill that checks my pull requests for missing tests", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk004", "text": "build a skill to turn meeting notes into action items", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk005", "text": "write a skill that formats my weekly report", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk006", "text": "add a skill for converting currencies in my invoices", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk007", "text": "change my standup skill so it also lists blockers", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk008", "text": "edit the follow-up email skill to be shorter", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk009", "text": "update my weekly report skill to include risks", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk010", "text": "delete the standup skill", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk011", "text": "remove my old meeting notes skill", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk012", "text": "restore the skill I deleted yesterday", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk013", "text": "set up a custom skill for reviewing contracts", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk014", "text": "design a skill that triages my inbox every morning", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk015", "text": "improve my pull request skill", "lang": "en", "form": "plain", "expect": ["skill_author"]}
+{"id": "sk016", "text": "create a new skill: translate commit messages to plain english", "lang": "en", "form": "plain", "expect": ["skill_author"]}

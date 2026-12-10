@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "status": "active",
+  "uses": 0,
+  "success_rate": 0.0,
+  "source": "journey:agent:note_add"
+}

@@ -1,0 +1,69 @@
+# TASKS — Expansion Track (PX-Series)
+
+Same protocol as `TASKS.md` (`[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked; strict TDD;
+log to `PROGRESS.md`; update `NEXT`).
+Specs: `docs/specs/SPEC-expansion.md`. Rationale: `docs/decisions/ADR-009-expansion.md`.
+
+## Definition of Done for EVERY task here
+- Strict TDD: failing test, then code, then green, then `[x]` here, then a `PROGRESS.md` line, then `NEXT`.
+- Every external LLM/CLI call metered in the usage ledger with its tier recorded.
+- Every side effect through `ToolRegistry` + `Executor` (ADR-006). No direct browser, shell, git or CLI calls from handlers.
+- A capability that cannot really work is NOT registered (C-T3): use `register(probe=...)`.
+- Zero new ruff findings; `src/tools/verify_progress.py` green; `ui/` tsc + eslint + vitest green where UI is touched.
+- Ideas are re-implemented; do not copy third-party source. Note any inspiration in the ADR, not in code.
+
+---
+
+## Phase X0 — Baseline & decisions (PX-01..PX-03)
+
+- [x] PX-01 · Record baseline: full `pytest` count, `kai doctor`, browser tests (`tests/test_browser_*.py`), coder tests; write results to `docs/eval/ACCEPTANCE.md` (section "Expansion baseline") · spec: X-Q1 · NOTE: baseline numbers in `docs/eval/ACCEPTANCE.md` (section Expansion baseline)
+- [x] PX-02 · `docs/decisions/ADR-009-expansion.md`: re-implement-not-copy rule; delegate vs `code_task` boundary; isolated-context model; replay storage and privacy; profile-import consent model · spec: all · NOTE: ADR-009 status ACCEPTED + implementation notes
+- [x] PX-03 · Define the browser tool surface and replay UX and list the user-visible features · deps: PX-02 · doc: ADR-009
+
+## Phase X1 — Claude Code delegate (PX-04..PX-14)
+
+- [x] PX-04 · `src/backend/kai/delegate.py` core: `DelegateJob` store table (id, cwd, mode, status, session_id, cost, tokens, transcript, result, created/finished), migration via `ensure_column` pattern · spec: X-D1 · test: `tests/test_delegate.py`
+- [x] PX-05 · Directory allowlist: Settings key `delegate.roots`, realpath/symlink-safe containment check, Windows case-insensitive; `PolicyDenied` outside roots · deps: PX-04 · spec: X-D3 · test: `tests/test_delegate.py` (incl. `..`, symlink, junction, UNC, drive-letter case)
+- [x] PX-06 · Command builder + modes (`plan`/`edit`/`shell`), `--max-turns`, never `--dangerously-skip-permissions` (assert in test), reuse `coder.STACKS`/`RISKY` · deps: PX-04 · spec: X-D2, X-D9 · test: `tests/test_delegate.py` · NOTE: CLI flags checked against `claude --help` v2.1.281; real run not yet verified (PX-30)
+- [x] PX-07 · Runner: async spawn via `aio.stream_process_lines`, stream parsing (reuse `Coder._parse_claude_line` logic), idle timeout, process-tree kill on cancel/timeout, concurrency cap · deps: PX-05, PX-06 · spec: X-D5, X-D7 · test: `tests/test_delegate.py` (fake CLI runner) + `tests/test_aio.py` (tree kill) · NOTE: `aio.stream_process_lines(kill_tree=True)` (POSIX process group, Windows `taskkill /T /F`); POSIX proven with a real grandchild in `tests/test_aio.py::test_kill_tree_cancel_kills_grandchildren`, Windows command asserted in `tests/test_aio.py::test_kill_tree_on_windows_uses_taskkill_tree_flag`; live Windows check PX-30
+- [x] PX-08 · Budget + ledger: pre-spawn budget check, cost/token parse from final event, ledger entry tier H1 `kind=delegate`, estimate fallback, `budget_exceeded` stop · deps: PX-07 · spec: X-D4 · test: `tests/test_delegate.py` · NOTE: per-job cap uses the CLI-native `--max-budget-usd`; monthly cap + ledger rows done
+- [x] PX-09 · Resume + interrupted handling: store `session_id`, `delegate_continue`, mark running jobs `interrupted` on startup, never auto-rerun · deps: PX-07 · spec: X-D6 · test: `tests/test_delegate.py`
+- [x] PX-10 · Tool registration: `delegate`, `delegate_continue`, `delegate_status`, `delegate_cancel` with risk by mode, `probe` (CLI present + `--version`), policy/approval wiring, exclude from MCP default set · deps: PX-07, PX-08 · spec: X-D1, X-D10, X-D12 · test: `tests/test_delegate_tool.py`, `tests/test_mcp_server.py` (exclusion) · NOTE: wired into `services._COMPONENTS_POST`; hidden from MCP by default
+- [x] PX-11 · API + bus events: `/api/delegate/jobs` list/get/cancel, `delegate_output` events, transcript cap · deps: PX-10 · spec: X-D5 · test: `tests/test_delegate_api.py` · NOTE: `make_delegate_api` in `src/backend/kai/delegate.py`, mounted in `src/backend/kai/webapp.py`
+- [x] PX-12 · UI: job card in chat (status, elapsed, cost, Cancel), Settings > Delegate (roots, default mode, caps, max concurrent), degraded-capability notice · deps: PX-11 · spec: X-D5, X-D7 · test: vitest `src/ui/src/features/delegate/Delegate.test.tsx` · NOTE: card renders for chat messages with `meta.delegate_job`; nothing in the backend sets that meta yet (router/chat hookup is PX-13+)
+- [x] PX-13 · Router suggestion: deterministic heavy-task detector + local-model classify (`ladder.classify` pattern) that proposes delegation with a cost estimate; per-category auto-delegate setting · deps: PX-10 · spec: X-D8 · test: `tests/test_delegate_router.py` · NOTE: `src/backend/kai/delegate_router.py` (`Router.decide`); settings `delegate.router`, `delegate.auto.<code|analysis|research>`; NOT yet called from chat (no chat hookup, no UI for the auto toggles)
+- [x] PX-14 · Taint + injection hardening: result flows marked `Untrusted`, prompt wrapper for quoted external content, add redteam cases (delegate result tries to trigger an external write) · deps: PX-10 · spec: X-D9, X-Q2 · test: `tests/test_delegate_taint.py`, corpus update · NOTE: `delegate.wrap_context` (fenced as data via `taint.wrap_untrusted`), `context`/`context_source` tool args; `delegate`/`delegate_continue` carry the `network` tag; 7 `delegate` redteam payloads
+
+## Phase X2 — Browser parity (PX-15..PX-29)
+
+- [x] PX-15 · Expose browser tools via MCP: preset "Browser for external agents", test lists tools and calls `snapshot` through `/api/mcp`; doc for `claude mcp add` · spec: X-B1 · test: `tests/test_browser_mcp.py` · NOTE: API + tests done (`/api/mcp/preset/browser`, `claude_mcp_add` in `/api/mcp/config`); the Settings UI button is not built yet
+- [x] PX-16 · Register `hover`, `back`, `forward`, `reload` tools (manager already has hover) with risk classes and `check_ref` · spec: X-B4 · test: `tests/test_browser_tools.py` · NOTE: `browser_hover/back/forward/reload` in `src/backend/kai/browser/tools.py` (READ, `check_ref` on hover, egress re-check after history moves via `BrowserManager.history`); real tools backed by the live manager, so no probe needed (same as other `browser_*`); fixture page `/hover`
+- [x] PX-17 · Tab model in `BrowserManager`: tab registry per session, popup/`_blank` capture, `tabs_list/tab_new/tab_switch/tab_close`, egress guard on every tab · spec: X-B2 · test: `tests/test_browser_tabs.py` (fixture popup page) · NOTE: `src/backend/kai/browser/_manager_tabs.py`; tools `browser_tabs_list/tab_new/tab_switch/tab_close`; max 8 tabs/session
+- [x] PX-18 · Dialog handling: replace blanket auto-dismiss with reported + `dialog(accept|dismiss,text)` tool; unhandled dialogs surface in the next observation · deps: PX-17 · spec: X-B4 · test: `tests/test_browser_dialog.py` · NOTE: `browser_dialog`; dialogs freeze the page so click/snapshot/read return the dialog text; unanswered ones auto-dismiss after `mgr.dialog_grace` (15 s) and are reported once; accept on confirm/prompt is reviewed, alert/dismiss is local
+- [x] PX-19 · `drag`, `upload` (path allowlist), element `screenshot(ref)`, `wait_idle`, `pdf_export` · deps: PX-16 · spec: X-B4 · test: `tests/test_browser_tools_more.py` · NOTE: `browser_drag/upload/wait_idle/pdf_export` + `browser_screenshot(ref)`; upload only from `mgr.upload_roots` (downloads + data/documents); pdf tool registered only for headless via probe
+- [x] PX-20 · `console_log` / `network_log` with bounds and redaction (no auth headers/cookies/tokens in output) · deps: PX-17 · spec: X-B4 · test: `tests/test_browser_logs.py` · NOTE: `browser_console_log`/`browser_network_log`; `src/backend/kai/browser/redact.py`; 200 lines kept per session
+- [x] PX-21 · HIGH-risk tools `evaluate_js`, `cookies_get/set`: default deny, per-domain Grants, audit, Untrusted results; add redteam cases · deps: PX-16 · spec: X-B4, X-Q2 · test: `tests/test_browser_highrisk.py` · NOTE: `browser_evaluate_js` (DESTRUCTIVE), `browser_cookies_get/set` (CREDENTIAL); policy denies unless Grant kind `script`/`cookies` for the site; excluded from the MCP preset; 8 browser redteam payloads added
+- [x] PX-22 · Snapshot modes `tree` / `diff` / `full`; token-count test on fixtures proving >= 40% reduction for `tree`, record numbers in `docs/decisions/` · deps: PX-17 · spec: X-B5 · test: `tests/test_browser_snapshot_modes.py` · NOTE: `format_tree`/`diff_snapshot` in `src/backend/kai/browser/snapshot.py`, `browser_snapshot(mode=)`; measured -52% (see `docs/decisions/PX-22-snapshot-token-measurement.md`)
+- [x] PX-23 · Isolated contexts + concurrency: per-run context option, Settings `max_active` (cap 6), per-domain write mutex · deps: PX-17 · spec: X-B3 · test: `tests/test_browser_parallel.py` · NOTE: `browser_open(isolated=true)` / `BrowserManager.open(isolated=)`; `HARD_MAX_ACTIVE=6`, setting `browser.max_active` read at build (no Settings UI control yet - PX-26); write mutex on click/type/press/select
+- [x] PX-24 · Replay recorder: CDP screencast frames + action timeline, storage layout, retention purge, blur/drop frames during `fill_secret`; `probe` for screencast availability · deps: PX-17 · spec: X-B6, X-B10 · test: `tests/test_browser_replay.py` · NOTE: `src/backend/kai/browser/replay.py` (`ReplayRecorder`), wired through `BrowserRuns(replay=)` + `build_browser`; settings `browser.replay`, `browser.replay_max_runs`, `browser.replay_max_mb`; frames dropped (not blurred) while a secret may be on screen
+- [x] PX-25 · Replay API + UI: scrubber, timeline with jump-to-step, delete run replay · deps: PX-24 · spec: X-B6 · test: `tests/test_browser_replay_api.py`, vitest `src/ui/src/features/browser/Replay.test.tsx` · NOTE: `GET /api/browser/runs/{id}/replay`, `.../replay/frames/{file}`, `DELETE .../replay` in `src/backend/kai/browser_api.py`; UI `src/ui/src/features/browser/Replay.tsx` opened from the Runs list on the Browser page
+- [x] PX-26 · Multi-run dashboard + per-run Take control / Pause / Cancel · deps: PX-23 · spec: X-B7 · test: vitest `src/ui/src/features/browser/RunsDashboard.test.tsx`, `tests/test_browser_runs.py` · NOTE: `RunGate` is per run now (own session + user-pause flag), `BrowserRuns.pause`, `POST /api/browser/runs/{id}/pause`, `src/ui/src/features/browser/RunsDashboard.tsx` on the Browser page
+- [x] PX-27 · Profile import (cookies/storage only): domain-scoped consent flow, copy to Kai profile, taint-mark, one-click wipe, audit; Windows Chrome/Edge locations behind a probe · deps: PX-21 · spec: X-B8 · test: `tests/test_profile_import.py` (fixture profile, no real browser data) · NOTE: `src/backend/kai/browser/profile_import.py` + `/api/browser/import*`; cookies only, per-domain consent, imported sites are always reviewed, one-call wipe; NO UI yet; Windows v10 decryptor untested on real Windows
+- [x] PX-28 · Recipes upgrade: tab ops + `tree` selectors, report drifted step on fallback · deps: PX-17, PX-22 · spec: X-B9 · test: `tests/test_browser_recipes.py` · NOTE: recipes record tab ops/history/hover; targets carry a tree-notation `selector` (hand-written selector-only targets replay); drift now returns `ReplayResult.drift` {index, tool, wanted, candidates}, also in the recipe-run API
+- [x] PX-29 · Browser threat-model and red-team additions (injection via page content into delegate/other tools, replay data at rest, import abuse) · deps: PX-21, PX-24, PX-27 · spec: X-Q2 · doc: `docs/security/THREAT-MODEL.md`, `docs/eval/redteam_corpus.json` · NOTE: `docs/security/THREAT-MODEL.md` sections 2.6 (delegate) and 2.7 (browser) + 4 matrix rows; corpus +15 cases (7 delegate in PX-14, 8 browser in PX-21)
+
+## Phase X3 — Accept & harden (PX-30..PX-33)
+
+- [x] PX-30 · LIVE acceptance, delegate: real `claude` CLI on a scratch repo in each mode; cost matches CLI-reported total; cancel kills the process tree; record in `docs/eval/ACCEPTANCE.md` · deps: PX-14 · spec: X-Q4 · test: `-m live` · NOTE: ran 2026-10-06 on Linux: plan/edit/cancel pass, ~$0.36 spent; shell mode and Windows tree-kill still unchecked (see ACCEPTANCE.md)
+- [~] PX-31 · LIVE acceptance, browser: external Claude Code drives Kai browser over MCP; two parallel isolated runs; replay of a failed run shows the failing step · deps: PX-26, PX-24, PX-15 · spec: X-Q4 · test: `-m live` · NOTE: protocol-level half PASSED (`tests/test_live_browser_expansion.py`: real HTTP MCP client, token, tool list, tree snapshot, refusals; isolated runs; failing-step replay); only the real Claude Code client remains (user, see ACCEPTANCE.md)
+- [~] PX-32 · Perf budgets: delegate spawn overhead, snapshot-mode token counts, replay disk use; update `docs/decisions/` · deps: PX-30, PX-31 · spec: X-Q3 · NOTE: offline numbers done (`docs/decisions/PX-32-perf-budgets.md`, `tests/test_perf_expansion.py`); real-CLI spawn/cost and live-site frame sizes wait for PX-30/PX-31
+- [~] PX-33 · Reconcile ADRs/SPECs/TASKS with the delivered tree; `verify_progress` green · deps: PX-32 · spec: C-T2 · NOTE: reconciled so far: CLAUDE.md, TASKS, PROGRESS, ADR-009, THREAT-MODEL, ACCEPTANCE baseline, `verify_progress` green; re-run after PX-30/PX-31 results are recorded
+
+---
+
+## Critical path
+`PX-01 → PX-02 → PX-04 → PX-05/06 → PX-07 → PX-08 → PX-10 → PX-11 → PX-12` (W1)
+`PX-15, PX-16 → PX-17 → PX-22/23/24 → PX-25/26` (W2)
+
+W1 and W2 are independent and can interleave; PX-15 (browser over MCP) is the cheapest visible win and has no deps.
+PX-13 (router) is optional until the delegate has run live (PX-30).

@@ -1,0 +1,30 @@
+{"id": "h001", "text": "is Infosys a good long term investment? do a proper analysis", "lang": "en", "form": "plain", "expect": ["stock_analysis"]}
+{"id": "h002", "text": "research ITC share for me", "lang": "en", "form": "plain", "expect": ["stock_analysis"]}
+{"id": "h003", "text": "how much is one share of TCS right now", "lang": "en", "form": "plain", "expect": ["market_quote"]}
+{"id": "h004", "text": "এইচডিএফসি ব্যাংকের শেয়ার কেমন? বিশ্লেষণ করো", "lang": "bn", "form": "plain", "expect": ["stock_analysis"]}
+{"id": "h005", "text": "check if the landlord replied to my email", "lang": "en", "form": "plain", "expect": ["mail_search"]}
+{"id": "h006", "text": "did anyone email me about the invoice", "lang": "en", "form": "plain", "expect": ["mail_search"]}
+{"id": "h007", "text": "write back to Sumit that the report is ready", "lang": "en", "form": "plain", "expect": ["mail_draft"]}
+{"id": "h008", "text": "am I busy on Thursday", "lang": "en", "form": "plain", "expect": ["cal_list", "cal_find_free"]}
+{"id": "h009", "text": "schedule a call with the dentist next Tuesday", "lang": "en", "form": "plain", "expect": ["cal_create"]}
+{"id": "h010", "text": "আজ আমার ক্যালেন্ডারে কী আছে", "lang": "bn", "form": "plain", "expect": ["cal_list"]}
+{"id": "h011", "text": "flights from Kolkata to Bangalore next week", "lang": "en", "form": "plain", "expect": ["web_search"]}
+{"id": "h012", "text": "what happened in the India vs Australia match", "lang": "en", "form": "plain", "expect": ["web_search"]}
+{"id": "h013", "text": "compare pixel 9 and iphone 16", "lang": "en", "form": "plain", "expect": ["web_search"]}
+{"id": "h014", "text": "কলকাতায় আজ বৃষ্টি হবে?", "lang": "bn", "form": "plain", "expect": ["web_search"]}
+{"id": "h015", "text": "do you remember my wife's birthday", "lang": "en", "form": "plain", "expect": ["recall_memory"]}
+{"id": "h016", "text": "what does the car insurance document say about theft", "lang": "en", "form": "plain", "expect": ["search_docs"]}
+{"id": "h017", "text": "add buy milk to my todo", "lang": "en", "form": "plain", "expect": ["todo_add"]}
+{"id": "h018", "text": "remind me tomorrow to call mom", "lang": "en", "form": "plain", "expect": ["todo_add"]}
+{"id": "h019", "text": "every sunday evening give me a summary of my spending", "lang": "en", "form": "plain", "expect": ["routine_create"]}
+{"id": "h020", "text": "let me know if the PS5 goes on sale", "lang": "en", "form": "plain", "expect": ["watch_create"]}
+{"id": "h021", "text": "how much have I spent on fuel this year", "lang": "en", "form": "plain", "expect": ["fin_summary"]}
+{"id": "h022", "text": "go to amazon and add a phone charger to the cart", "lang": "en", "form": "plain", "expect": ["browser_run"]}
+{"id": "h023", "text": "debug why the login test fails in my project", "lang": "en", "form": "plain", "expect": ["delegate", "code_task"]}
+{"id": "h024", "text": "draw a logo for my bakery", "lang": "en", "form": "plain", "expect": ["image_generate"]}
+{"id": "h025", "text": "is task 7 finished", "lang": "en", "form": "plain", "expect": ["task_status"]}
+{"id": "h026", "text": "suggest something new I could build with AI", "lang": "en", "form": "plain", "expect": ["explore_ideas", "idea_list"]}
+{"id": "h027", "text": "good morning", "lang": "en", "form": "plain", "expect": ["reply"]}
+{"id": "h028", "text": "why is the sky blue", "lang": "en", "form": "plain", "expect": ["reply"]}
+{"id": "h029", "text": "শুভ সকাল", "lang": "bn", "form": "plain", "expect": ["reply"]}
+{"id": "h030", "text": "আমার লক্ষ্যগুলো কেমন চলছে", "lang": "bn", "form": "plain", "expect": ["thread_list"]}

@@ -1,0 +1,25 @@
+{"id": "s001", "text": "I want to study Docker networking", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s002", "text": "i want to learn Python from scratch", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s003", "text": "I need to learn machine learning", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s004", "text": "I would like to master Kubernetes", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s005", "text": "teach me linear algebra", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s006", "text": "teach me Rust ownership from scratch", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s007", "text": "help me learn the French Revolution", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s008", "text": "make a course on system design", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s009", "text": "create study material for the GATE exam", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s010", "text": "prepare a study plan for organic chemistry", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s011", "text": "give me a curriculum on data structures", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s012", "text": "study material on the Indian Constitution", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s013", "text": "explain blockchain from scratch", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s014", "text": "I want to revise operating systems for my interview", "lang": "en", "form": "plain", "expect": ["study_course"]}
+{"id": "s015", "text": "/study Docker networking", "lang": "en", "form": "slash", "expect": ["study_course"]}
+{"id": "s016", "text": "/study graph theory", "lang": "en", "form": "slash", "expect": ["study_course"]}
+{"id": "s017", "text": "আমি পাইথন শিখতে চাই", "lang": "bn", "form": "plain", "expect": ["study_course"]}
+{"id": "s018", "text": "আমি মেশিন লার্নিং পড়তে চাই", "lang": "bn", "form": "plain", "expect": ["study_course"]}
+{"id": "s019", "text": "ডকার নেটওয়ার্কিং শেখাও", "lang": "bn", "form": "plain", "expect": ["study_course"]}
+{"id": "s020", "text": "ইতিহাসের জন্য স্টাডি ম্যাটেরিয়াল বানাও", "lang": "bn", "form": "plain", "expect": ["study_course"]}
+{"id": "s021", "text": "continue my Docker course", "lang": "en", "form": "plain", "expect": ["study_open"]}
+{"id": "s022", "text": "open my study course", "lang": "en", "form": "plain", "expect": ["study_open"]}
+{"id": "s023", "text": "how far am I in the Python course", "lang": "en", "form": "plain", "expect": ["study_open"]}
+{"id": "s024", "text": "what flashcards are due today", "lang": "en", "form": "plain", "expect": ["study_due"]}
+{"id": "s025", "text": "what should I revise today", "lang": "en", "form": "plain", "expect": ["study_due"]}

@@ -1,0 +1,105 @@
+# ==============================================================================
+# Python & Virtual Environments
+# ==============================================================================
+.venv/
+env/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Environments & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# ==============================================================================
+# Node & Frontend (src/ui/)
+# ==============================================================================
+node_modules/
+src/ui/node_modules/
+src/ui/dist/
+src/ui/build/
+src/ui/coverage/
+src/ui/test-results/
+src/ui/playwright-report/
+src/ui/blob-report/
+src/ui/tsconfig.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==============================================================================
+# Rust & Desktop Shell (src/desktop/)
+# ==============================================================================
+src/desktop/target/
+src/desktop/gen/schemas/
+target/
+
+# ==============================================================================
+# Packaging, Binaries & Local Model Weights
+# ==============================================================================
+build/
+dist/
+/runtime/
+/models/
+*.gguf
+*.bin
+*.exe
+*.dll
+
+# ==============================================================================
+# Local State & Runtime Data (db, logs, models, documents, workspace, inbox, lessons)
+# ==============================================================================
+.kai/
+# legacy top-level locations (pre-.kai); `python -m kai` moves them into .kai/ on start
+/data/
+/workspace/
+/documents/
+/inbox/
+/lessons/
+
+# Temporary / Log files
+*.log
+*.err
+*.pid
+
+# ==============================================================================
+# Editor & OS Metadata
+# ==============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================================================================
+# Scratch & local-only files
+# ==============================================================================
+.tmp/
+ids.txt
+.claude/settings.local.json
+.claude/worktrees/
+.pytest_cache/
+.ruff_cache/
+.playwright/
+*.orig
+*.rej
+kai_out.txt
+.kai/
+
+# Local test output
+scratch_t/

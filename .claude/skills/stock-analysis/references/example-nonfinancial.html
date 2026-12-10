@@ -1,0 +1,338 @@
+<title>RELIANCE Review</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: freshness card, quick health check, then plain-language cards, verdict last. Ledger-style numbers in mono. */
+:root{--bg:#f4f6f8;--card:#ffffff;--fg:#17202a;--muted:#5b6773;--line:#dde3e9;--accent:#1f4fbf;--view:#eef3ff;
+--good:#0f7a43;--goodbg:#e2f4ea;--warn:#8f5f00;--warnbg:#fff1d0;--bad:#b3261e;--badbg:#fde7e5;--neu:#5b6773;--neubg:#eceff2;
+--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--card:#171c23;--fg:#e7ebef;--muted:#9aa6b2;--line:#28313b;--accent:#8aa9ff;--view:#1b2538;
+--good:#5fd39a;--goodbg:#10301f;--warn:#f0c15a;--warnbg:#382d0c;--bad:#ff8f86;--badbg:#3a1613;--neu:#9aa6b2;--neubg:#232a33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1318;--card:#171c23;--fg:#e7ebef;--muted:#9aa6b2;--line:#28313b;--accent:#8aa9ff;--view:#1b2538;
+--good:#5fd39a;--goodbg:#10301f;--warn:#f0c15a;--warnbg:#382d0c;--bad:#ff8f86;--badbg:#3a1613;--neu:#9aa6b2;--neubg:#232a33;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);padding-inline:16px}
+main{max-width:900px;margin:0 auto;padding-block:24px 56px;display:grid;gap:14px}
+h1{font-size:1.7rem;line-height:1.2;margin:0;text-wrap:balance}
+h3{font-size:.95rem;margin:14px 0 4px}
+.sub{color:var(--muted);font-size:.88rem;margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.card h2{font-size:1.05rem;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;text-wrap:balance}
+.simple{margin:0 0 10px;font-weight:500}
+.view{background:var(--view);border-radius:8px;padding:10px 12px;margin:12px 0 0;font-size:.95rem}
+.view b{color:var(--accent)}
+.tag,.pill{font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.good{background:var(--goodbg);color:var(--good)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}.neu{background:var(--neubg);color:var(--neu)}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.kv div{background:var(--bg);border-radius:8px;padding:8px 10px;min-width:0}
+.kv b{display:block;font:500 1rem var(--mono);font-variant-numeric:tabular-nums}.kv span{font-size:.74rem;color:var(--muted)}
+.health{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.health div{background:var(--bg);border-radius:8px;padding:10px;min-width:0}
+.health strong{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem}
+.health span.t{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.04em}
+table.yoy td,table.yoy th{text-align:right;min-width:78px}table.yoy td:first-child,table.yoy th:first-child{text-align:left;min-width:140px}
+.yoy td b{display:block;font-family:var(--mono);font-weight:500}
+.yoy td small{display:block;font-size:.68rem;color:var(--muted);line-height:1.3}
+.yoy td em{display:block;font-style:normal;font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.yoy td.good{background:var(--goodbg);color:var(--good)}.yoy td.warn{background:var(--warnbg);color:var(--warn)}.yoy td.bad{background:var(--badbg);color:var(--bad)}.yoy td.neu{background:var(--neubg);color:var(--neu)}
+.yoy td.good small,.yoy td.warn small,.yoy td.bad small,.yoy td.neu small{color:inherit;opacity:.8}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:.78rem}
+.tl{list-style:none;padding-left:14px;border-left:2px solid var(--line);margin-left:5px}
+.tl li{position:relative}.tl li::before{content:"";position:absolute;left:-20px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.tl li.up::before{background:var(--good)}.tl li.down::before{background:var(--bad)}
+.m{color:var(--muted);font-size:.84rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.verdict{border:2px solid var(--accent)}
+.big{font:600 1.6rem var(--sans);color:var(--accent)}
+.score{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin:12px 0}
+.score b{font-family:var(--mono);font-weight:500}
+.bar{grid-column:1/-1;height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:6px}.bar i{display:block;height:100%;background:var(--accent)}
+</style>
+
+<main>
+<header>
+<h1>Reliance Industries (RELIANCE)</h1>
+<p class="sub">NSE/BSE &middot; as of 7 Oct 2026 &middot; refreshed with today's RBI decision and market data &middot; prices move daily, re-check before acting</p>
+</header>
+
+<section class="card" id="fresh">
+<h2>0. Data freshness <span class="tag good">Mostly fresh</span></h2>
+<p class="simple">In simple words: how up-to-date each number on this page is.</p>
+<div class="wrap"><table>
+<tr><th>Item</th><th>Value</th><th>As of</th><th>Source</th><th>Fresh?</th></tr>
+<tr><td>Share price</td><td>₹1,207 (₹1,186 close on 5 Oct)</td><td>7 Oct 2026</td><td>Screener.in, Univest</td><td><span class="pill good">Fresh</span></td></tr>
+<tr><td>Latest results</td><td>Q1 FY27 (Apr-Jun 2026)</td><td>Filed 17 Jul 2026</td><td>Company results via Sahi, IANS</td><td><span class="pill good">Latest</span></td></tr>
+<tr><td>Yearly numbers</td><td>FY26 (to Mar 2026)</td><td>Fetched 7 Oct 2026</td><td>Screener.in</td><td><span class="pill good">Fresh</span></td></tr>
+<tr><td>RBI interest rate (repo)</td><td>Raised 0.25 point to 5.50%</td><td>7 Oct 2026</td><td>Upstox live blog</td><td><span class="pill good">Fresh</span></td></tr>
+<tr><td>Crude oil (Brent)</td><td>about $101 a barrel</td><td>7 Oct 2026</td><td>Trading Economics snippet</td><td><span class="pill good">Fresh</span></td></tr>
+<tr><td>Rupee</td><td>₹96.42 per dollar</td><td>Previous close, 6 Oct</td><td>Market report</td><td><span class="pill warn">1 day old</span></td></tr>
+<tr><td>Sensex / Nifty</td><td>down about 440 points, Nifty below 22,650 (before RBI news)</td><td>7 Oct, morning</td><td>Market report</td><td><span class="pill warn">Intraday</span></td></tr>
+<tr><td>Jio IPO status</td><td>Papers filed with SEBI 19 Jun; approval status not found</td><td>Jun-Jul 2026</td><td>Business Today, brokers</td><td><span class="pill warn">Check</span></td></tr>
+<tr><td>Peer comparison, 5-year average P/E, net debt, interest cover, promoter pledge</td><td>Not found</td><td>-</td><td>-</td><td><span class="pill bad">Missing</span></td></tr>
+</table></div>
+<p class="m">Next events: Q2 FY27 results expected in mid-October (date not confirmed); Jio IPO approval and pricing. Verdict can change after them. Price levels are good for about a day, the rest for about a week.</p>
+<div class="view"><b>Our view:</b> everything that moves the verdict is fresh. The missing items (peers, pledge, net debt) make the valuation call softer, so treat it as a guide.</div>
+</section>
+
+<section class="card" id="health">
+<h2>Quick health check <span class="tag warn">Good company, so-so returns</span></h2>
+<p class="simple">In simple words: strong and safe, but not growing fast and not cheap enough to rush.</p>
+<div class="health">
+<div><strong>Sales growth <span class="pill warn">OK</span></strong><span class="t">Sales grew 9.7% last year (FY26).</span></div>
+<div><strong>Profit growth <span class="pill good">Strong</span></strong><span class="t">Profit up 17.8%, but a one-time gain helped. Core growth is closer to 8%.</span></div>
+<div><strong>Cash in hand <span class="pill good">Strong</span></strong><span class="t">Real cash earned is about twice the profit.</span></div>
+<div><strong>Debt <span class="pill good">Strong</span></strong><span class="t">Debt is about 45% of owners' money. Manageable.</span></div>
+<div><strong>Returns on money <span class="pill bad">Weak</span></strong><span class="t">Earns about ₹10 a year on every ₹100 invested. Low.</span></div>
+<div><strong>Price (valuation) <span class="pill warn">OK</span></strong><span class="t">Fair price. Not a bargain.</span></div>
+<div><strong>Management <span class="pill good">Strong</span></strong><span class="t">Stable. Handover to children under way. One old court case.</span></div>
+<div><strong>World events <span class="pill bad">Weak</span></strong><span class="t">War, $100 crude and a rate hike all pull against it right now.</span></div>
+</div>
+</section>
+
+<section class="card" id="snapshot">
+<h2>1. Snapshot <span class="tag warn">Beaten down</span></h2>
+<p class="simple">In simple words: India's biggest company, trading about a quarter below its yearly high.</p>
+<div class="kv">
+<div><b>₹1,207</b><span>Price, 7 Oct 2026</span></div>
+<div><b>₹16.3 lakh cr</b><span>Market cap</span></div>
+<div><b>₹1,161 - 1,612</b><span>52-week low - high</span></div>
+<div><b>50.5 / 17.2 / 21.1%</b><span>Promoter / foreign funds / Indian funds (Jun 2026)</span></div>
+</div>
+<ul>
+<li>Three big engines: oil refining and chemicals, Jio (mobile and digital), Reliance Retail. Newer: clean energy and an AI arm.</li>
+<li>Owns 66.4% of Jio and 83.6% of Retail.</li>
+<li>Foreign funds' share fell from 22.6% (Sep 2023) to 17.2%; Indian funds bought the gap.</li>
+</ul>
+<div class="view"><b>Our view:</b> the fall is about worry (retail slowdown, Jio IPO timing, oil), not about the business breaking.</div>
+</section>
+
+<section class="card" id="business">
+<h2>2. Business quality <span class="tag good">Strong</span></h2>
+<p class="simple">In simple words: three solid businesses, one of which (oil) swings with the world.</p>
+<ul>
+<li><b>Oil refining and chemicals:</b> Apr-Jun 2026 sales ₹2.02 lakh cr, operating profit ₹17,010 cr (+17%).</li>
+<li><b>Jio:</b> No.1 telecom, 524-527 million users, 5G users 268 million. Keeps 45.3% of its sales as operating profit.</li>
+<li><b>Retail:</b> India's biggest retailer, close to 20,000 stores. Growth has slowed.</li>
+<li><b>Strength:</b> huge scale, cheap money, 500 million-plus Jio users to sell more to.</li>
+</ul>
+<div class="view"><b>Our view:</b> hard to copy and hard to topple. The risk is that oil still drives most of the money.</div>
+</section>
+
+<section class="card" id="fundamentals">
+<h2>3. Fundamentals: year by year <span class="tag warn">Growing, margins flat</span></h2>
+<p class="simple">In simple words: sales roughly doubled in 6 years, but profit margin has stayed around 17%, so profit grows about as fast as sales.</p>
+<div class="legend"><span class="pill good">Good</span><span class="pill warn">So-so</span><span class="pill bad">Poor</span><span class="m">Each box shows the % change from the year before. Under it: the actual amount. Cost and debt boxes are judged against sales and profit growth: costs growing slower than sales is good.</span></div>
+<div class="wrap"><table class="yoy" id="yoy"></table></div>
+<p class="m">Source: Screener.in consolidated, 7 Oct 2026. Years end in March (FY26 = Apr 2025 to Mar 2026). FY21 was the Covid year; FY22 rebounded with oil prices. Percent changes calculated from the Screener figures.</p>
+<h3>What the table tells us</h3>
+<ul>
+<li><b>Sales:</b> ₹5.97 lakh cr in FY20 to ₹10.56 lakh cr in FY26, up 77%. Last 3 years grew a slower 2.6%, 7.1%, 9.7%.</li>
+<li><b>Costs:</b> rose 10.0% in FY26 against sales up 9.7%, so costs ate a little margin for the second year running.</li>
+<li><b>Operating profit:</b> up only 1.9% in FY25 and 8.1% in FY26. Margin (profit per ₹100 sales) is about ₹17, down from ₹18 in FY24.</li>
+<li><b>Net profit +17.8% in FY26 is flattering:</b> other income jumped from ₹17,824 cr to ₹28,846 cr (+62%), helped by the Asian Paints stake sale. Operating profit grew just 8.1%.</li>
+<li><b>Debt:</b> ₹4.03 lakh cr, up 7.7%, in line with operating profit growth.</li>
+<li><b>Cash from operations:</b> ₹1.92 lakh cr, up 7.5%. Healthy, about twice net profit.</li>
+<li><b>Returns:</b> ROE 8.9% and ROCE 10.3%: for every ₹100 of money in the business it earns about ₹9-10 a year. Low, because so much cash goes into new projects.</li>
+<li><b>Latest quarter (Apr-Jun 2026):</b> sales ₹3.12 lakh cr (+25%), record recurring operating profit ₹54,067 cr (+10.1%). Profit ₹23,196 cr is lower than last year's ₹30,783 cr only because last year had the one-time gain.</li>
+</ul>
+<div class="view"><b>Our view:</b> a steady compounder that grows about 8-10% a year. Do not be fooled by the 17.8% profit jump. Real growth is about half that. Fine for patient money, not a fast grower.</div>
+</section>
+
+<section class="card" id="balance">
+<h2>4. Balance sheet health <span class="tag good">Comfortable</span></h2>
+<p class="simple">In simple words: it owes a lot in rupees, but earns far more than it needs to repay.</p>
+<ul>
+<li><b>Borrowings</b> ₹4.03 lakh cr vs <b>owners' money (reserves)</b> ₹8.90 lakh cr: debt is about 45% of owners' money. <span class="pill good">Strong</span></li>
+<li>Jio's own net debt fell to ₹27,579 cr (Mar 2026) from ₹45,273 cr a year earlier. <span class="pill good">Strong</span></li>
+<li>Interest paid ₹27,061 cr in FY26 (+11.5%), against operating profit ₹1.79 lakh cr: about 6.6 times covered. <span class="pill good">Strong</span></li>
+<li>Pays out only about 10% of profit as dividend (yield 0.49%). Money is reinvested, not paid to you.</li>
+<li>Promoter pledge, group net debt, contingent liabilities: <b>not found</b>. <span class="pill bad">Missing</span></li>
+<li><b>Fresh worry:</b> RBI raised rates on 7 Oct 2026. On ₹4 lakh cr of debt, each rate rise slowly lifts interest cost, though Reliance borrows at a mix of fixed and floating rates (split not found).</li>
+</ul>
+<div class="view"><b>Our view:</b> no balance-sheet danger. Not a reason to buy or sell.</div>
+</section>
+
+<section class="card" id="valuation">
+<h2>5. Valuation <span class="tag warn">Fair, not cheap</span></h2>
+<p class="simple">In simple words: you pay ₹21.9 for every ₹1 of yearly profit. Fair for a business growing 8-10% a year.</p>
+<div class="kv">
+<div><b>21.9</b><span>P/E (price vs yearly profit)</span></div>
+<div><b>1.81</b><span>P/B (price vs book value ₹668)</span></div>
+<div><b>0.49%</b><span>Dividend yield</span></div>
+<div><b>₹1,717</b><span>Median broker target, Jan 2026</span></div>
+</div>
+<ul>
+<li>Upside case: Jio and Retail valued separately. Jefferies values Jio at about $180 billion, Motilal Oswal $148 billion.</li>
+<li>Brokers: CLSA target ₹1,800; Jefferies cut to ₹1,750 on likely Jio IPO delay.</li>
+<li>Worry: markets often pay less for a parent company than for its parts (the "holding company discount").</li>
+<li>Five-year average P/E and peer comparison: <b>not found</b>.</li>
+</ul>
+<div class="view"><b>Our view:</b> fair price today. We would want a lower price or proof that Jio and retail are speeding up before buying.</div>
+</section>
+
+<section class="card" id="timeline">
+<h2>6. Last 2 years: ups and downs <span class="tag warn">Mixed</span></h2>
+<p class="simple">In simple words: one-time gains and the Jio IPO plan lifted it; oil sanctions, weak retail and rate fears pulled it down.</p>
+<p class="m">Covers mid-2025 onward well. Oct 2024 to May 2025 is still thin.</p>
+<ul class="tl">
+<li class="up"><b>Jun-Jul 2025</b> Sold remaining Asian Paints stake (about ₹8,924 cr gain). Apr-Jun 2025 profit jumped 78% to ₹30,783 cr, one-time.</li>
+<li class="down"><b>Aug 2025</b> AGM promised a Jio IPO in the first half of 2026. Stock fell 2-3% afterwards; investors wanted detail.</li>
+<li class="down"><b>Oct 2025</b> US and EU sanctioned Russian oil giants Rosneft and Lukoil. Reliance cut Russian crude to 534,000 barrels a day (down 24% in a month). Cheap Russian oil had helped its refining profits.</li>
+<li class="up"><b>Oct 2025</b> Jul-Sep 2025 profit ₹18,165 cr, up 9.7% on year.</li>
+<li class="down"><b>Jan 2026</b> Worst start to a year since 2011: down 11%, about $29 billion lost. Weak retail, quick-commerce losses and new labour-law costs.</li>
+<li class="up"><b>2 Feb 2026</b> US-India trade deal: tariffs cut from 50% to 18%, Russia-oil penalty removed. India held back signing.</li>
+<li class="down"><b>Feb 2026</b> Delhi High Court overturned the 2018 arbitration win in the KG-D6 gas case with ONGC (about $1.72 billion). Reliance has gone to the Supreme Court.</li>
+<li class="down"><b>Apr 2026</b> Analysts cut earnings estimates 3-6%.</li>
+<li class="up"><b>19 Jun 2026</b> Board approved Jio IPO papers (DRHP): up to 2.7 billion new shares. Stock up 0.5% to ₹1,334.75.</li>
+<li class="up"><b>17 Jul 2026</b> Apr-Jun 2026: record recurring operating profit of ₹54,067 cr; oil business beat.</li>
+<li class="down"><b>Jul-Sep 2026</b> Jefferies cut its target to ₹1,750 on a likely Jio IPO delay and later phone-tariff hike. Stock slid to about ₹1,170-1,190.</li>
+<li class="down"><b>7 Oct 2026</b> RBI raised interest rates for the first time in nearly four years. Market fell before the announcement.</li>
+</ul>
+<div class="view"><b>Our view:</b> the story is waiting on Jio. Until the IPO prices, the stock stays range-bound and headline-driven.</div>
+</section>
+
+<section class="card" id="management">
+<h2>7. Management and governance <span class="tag good">Stable, one legal overhang</span></h2>
+<p class="simple">In simple words: same leader, a clear family handover, and one long-running gas dispute.</p>
+<ul>
+<li><b>Mukesh Ambani</b>, Chairman and Managing Director; term runs to April 2029. Says day-to-day handover is "almost complete".</li>
+<li><b>Next generation:</b> Akash (technology, Jio), Isha (consumer, retail) and Anant (energy) have each served three years on the board and lead those areas.</li>
+<li><b>Risk:</b> family-led succession. Retail, under Isha, is the slowest part now.</li>
+<li><b>Legal:</b> KG-D6 gas disputes (government's $247 million claim; ONGC case at the Supreme Court). No SEBI or ED action found.</li>
+<li>CFO, CTO names, exits and promoter buying/selling: <b>not found</b>.</li>
+</ul>
+<div class="view"><b>Our view:</b> a reliable team with a clear plan. The legal cases are real but small against a ₹16 lakh cr company.</div>
+</section>
+
+<section class="card" id="outside">
+<h2>8. Outside forces <span class="tag bad">Headwinds</span></h2>
+<p class="simple">In simple words: war, costly oil and higher interest rates all hurt right now. The weak rupee helps.</p>
+<div class="wrap"><table>
+<tr><th>Event (date)</th><th>What it does to Reliance</th><th>Good or bad</th><th>How big</th></tr>
+<tr><td>US-Iran fighting, Hormuz shipping reduced. Brent about $101 on 7 Oct 2026; $106-107 earlier in the week; $93 on 21 Aug</td><td>Costlier crude can lift refining profit but raises costs and cuts customer spending.</td><td><span class="pill warn">Mixed</span></td><td>High</td></tr>
+<tr><td><b>RBI hike to 5.50%, "calibrated tightening" (7 Oct 2026)</b></td><td>Borrowing costs rise; shoppers spend less on big purchases. Jio is barely affected.</td><td><span class="pill bad">Bad</span></td><td>Medium</td></tr>
+<tr><td>Rupee near 96 per dollar (6 Oct close ₹96.42)</td><td>Refined fuel exports earn more rupees. Brokers raised FY27-29 profit estimates partly for this. Imported crude costs more.</td><td><span class="pill good">Good</span></td><td>Medium</td></tr>
+<tr><td>US sanctions on Russian oil firms; US tariff cut to 18% (Feb 2026); later waiver reports</td><td>Less cheap Russian crude trims refining profit. Tariff relief helps exports. Rules still shifting.</td><td><span class="pill warn">Mixed</span></td><td>Medium</td></tr>
+<tr><td>Falling stock market (Sensex down 7 weeks in a row, about 6%)</td><td>Foreign funds still selling; they own 17% of Reliance.</td><td><span class="pill bad">Bad</span></td><td>High</td></tr>
+<tr><td>Weak shopper demand, quick-commerce, labour law</td><td>Retail sales fell 8% in Apr-Jun 2026 per one source (others show growth; check filing).</td><td><span class="pill bad">Bad</span></td><td>Medium</td></tr>
+<tr><td>Jio phone-tariff hike delayed</td><td>Postpones a big profit lift.</td><td><span class="pill bad">Bad</span></td><td>Medium</td></tr>
+</table></div>
+<div class="view"><b>Our view:</b> the outside world is the main reason not to buy yet. It can improve fast if the war eases and crude falls below $90.</div>
+</section>
+
+<section class="card" id="risks">
+<h2>9. Risks vs catalysts</h2>
+<p class="simple">In simple words: what could go wrong, and what could push the price up.</p>
+<div class="two">
+<div><b>Risks</b>
+<ul>
+<li>Jio IPO delayed or priced low. Watch SEBI approval.</li>
+<li>Crude above $110. Watch Brent daily.</li>
+<li>Retail stays weak. Watch next two quarters.</li>
+<li>More RBI rate hikes. Watch the December meeting.</li>
+<li>KG-D6 loss at the Supreme Court.</li>
+</ul></div>
+<div><b>Catalysts</b>
+<ul>
+<li>Jio listing unlocks value.</li>
+<li>Jio mobile tariff hike.</li>
+<li>Retail recovery with festival buying; Q2 results in mid-October.</li>
+<li>Weak rupee and strong refining profits.</li>
+<li>Clean energy and AI data-centre ramp-up.</li>
+</ul></div>
+</div>
+</section>
+
+<section class="card verdict" id="verdict">
+<h2>10. Expert verdict</h2>
+<div class="big">HOLD &middot; 6.6 / 10</div>
+<p class="m">Confidence: medium &middot; Horizon: 2-3 years. Not a BUY yet: returns on money are low, real growth is 8-10%, and the Jio value is not yet unlocked. Not a SELL: the business is strong, cash is healthy and debt is comfortable. Today's rate hike and $100 crude make waiting sensible.</p>
+<ul>
+<li><b>If you do not own it:</b> wait. Do not buy yet.</li>
+<li><b>If you own it:</b> keep holding. Do not add, do not sell.</li>
+<li><b>Becomes a BUY if:</b> Jio gets SEBI approval and prices the IPO well, or Q2/Q3 FY27 show retail growth back above 10% with Brent below $95. A price near ₹1,100 with the business intact would also do.</li>
+<li><b>Becomes a SELL if:</b> it closes below ₹1,050 on a weak result, or crude above $110 and shrinking retail happen together.</li>
+</ul>
+<h3>When to exit</h3>
+<ul>
+<li><b>Stop-loss:</b> about ₹1,050 on a closing basis (about 13% below today's ₹1,207). Rough level near the 52-week low.</li>
+<li><b>Book profit:</b> trim in the ₹1,650-1,750 zone (near the yearly high and broker targets). Assumes the Jio listing and some retail recovery.</li>
+<li><b>Leave regardless of price if:</b> SEBI or ED action against the group, a large KG-D6 payout, a sharp jump in group debt, promoter pledge appears, or the Jio IPO is cancelled with no new plan.</li>
+<li><b>Next review:</b> Q2 FY27 results (mid-October 2026) and Jio IPO pricing.</li>
+</ul>
+<div class="score">
+<span>Business quality</span><b>8 / 10</b><div class="bar"><i style="width:80%"></i></div>
+<span>Growth</span><b>6 / 10</b><div class="bar"><i style="width:60%"></i></div>
+<span>Balance sheet and cash flow</span><b>7 / 10</b><div class="bar"><i style="width:70%"></i></div>
+<span>Valuation</span><b>6.5 / 10</b><div class="bar"><i style="width:65%"></i></div>
+<span>Management and governance</span><b>7 / 10</b><div class="bar"><i style="width:70%"></i></div>
+<span>Outside forces</span><b>4 / 10</b><div class="bar"><i style="width:40%"></i></div>
+</div>
+<div class="view"><b>Our view in one line:</b> a very good company at a fair price in a bad week. Be patient and let Jio and the oil price show their hand.</div>
+<p class="m">Research aid built from public web data, not licensed investment advice. Valid for price levels about 1 day, for the rest about 1 week; re-run before acting. Gaps: peer table, 5-year average P/E, group net debt, interest cover, pledge. Source conflicts: Q1 FY27 net profit ₹23,196 cr vs ₹20,946 cr (likely owners' share vs total); Retail sales trend.</p>
+<p class="m">Sources: Screener.in (7 Oct 2026); Upstox live blog (RBI, 7 Oct 2026); Trading Economics and market reports (Brent, rupee, Sensex, 6-7 Oct 2026); Sahi, IANS, Tribune India, Swastika, Finology (Q1 FY27); Outlook Business (Jan 2026 selloff, Rosneft sanctions, KG-D6); Business Today (AGM 19 Jun 2026, succession, brokers); Morgan Lewis (US-India deal); HDFC Sky (Brent Aug 2026); Univest (5 Oct price).</p>
+</section>
+</main>
+
+<script>
+(function(){
+var years=["FY20","FY21","FY22","FY23","FY24","FY25","FY26"];
+var D={
+ rev:[596679,466307,694673,876396,899041,962820,1055780],
+ cost:[507413,385517,586092,734078,736543,797222,876715],
+ op:[89266,80790,108581,142318,162498,165598,179065],
+ np:[39880,53739,67845,74088,79020,81309,95754],
+ eps:[29.10,38.75,44.87,49.29,51.45,51.47,59.69],
+ debt:[355133,278962,319158,451664,350719,374313,402962],
+ cfo:[94877,26958,110654,115032,158788,178703,192113]
+};
+var margin=D.op.map(function(v,i){return v/D.rev[i]*100});
+function g(a,i){return (a[i]/a[i-1]-1)*100}
+function word(c){return c==="good"?"good":c==="warn"?"so-so":c==="bad"?"poor":""}
+function growthCls(x){return x>=12?"good":x>=5?"warn":"bad"}
+function costCls(x,r){return x<r?"good":x<=r+1?"warn":"bad"}
+function debtCls(x,b){return x<=0||x<b-1?"good":Math.abs(x-b)<=1?"warn":"bad"}
+function marginCls(d){return d>=1?"good":d>-1?"warn":"bad"}
+function amt(v,kind){
+ if(kind==="eps")return "₹"+v.toFixed(2);
+ if(kind==="pct")return v.toFixed(1)+"%";
+ return v>=100000?"₹"+(v/100000).toFixed(2)+" lakh cr":"₹"+v.toLocaleString("en-IN")+" cr";
+}
+var rows=[
+ {l:"Sales (revenue)",a:D.rev,t:"growth",k:"amt"},
+ {l:"Total cost",a:D.cost,t:"cost",k:"amt"},
+ {l:"Operating profit",a:D.op,t:"growth",k:"amt"},
+ {l:"Profit margin (points change)",a:margin,t:"margin",k:"pct"},
+ {l:"Net profit",a:D.np,t:"growth",k:"amt"},
+ {l:"Profit per share (EPS)",a:D.eps,t:"growth",k:"eps"},
+ {l:"Debt (borrowings)",a:D.debt,t:"debt",k:"amt"},
+ {l:"Cash from operations",a:D.cfo,t:"growth",k:"amt"}
+];
+var h="<tr><th>Row</th>"+years.slice(1).map(function(y){return "<th>"+y+"</th>"}).join("")+"<th>6-year change</th></tr>";
+rows.forEach(function(r){
+ h+="<tr><td>"+r.l+"</td>";
+ for(var i=1;i<years.length;i++){
+  var x,c,main;
+  if(r.t==="margin"){x=r.a[i]-r.a[i-1];c=marginCls(x);main=(x>=0?"▲ ":"▼ ")+Math.abs(x).toFixed(1)+" pt"}
+  else{
+   x=g(r.a,i);
+   c=r.t==="growth"?growthCls(x):r.t==="cost"?costCls(x,g(D.rev,i)):debtCls(x,g(D.op,i));
+   main=(x>=0?"▲ ":"▼ ")+Math.abs(x).toFixed(1)+"%";
+  }
+  h+='<td class="'+c+'"><b>'+main+"</b><small>"+amt(r.a[i],r.k)+"</small><em>"+word(c)+"</em></td>";
+ }
+ var tot=r.t==="margin"?r.a[6]-r.a[0]:(r.a[6]/r.a[0]-1)*100,tc;
+ var cg=function(a){return (Math.pow(a[6]/a[0],1/6)-1)*100},yr=r.t==="margin"?0:cg(r.a);
+ if(r.t==="margin")tc=marginCls(tot);
+ else if(r.t==="cost")tc=costCls(yr,cg(D.rev));
+ else if(r.t==="debt")tc=debtCls(yr,cg(D.op));
+ else tc=growthCls(yr);
+ h+='<td class="'+tc+'"><b>'+(tot>=0?"▲ ":"▼ ")+Math.abs(tot).toFixed(r.t==="margin"?1:0)+(r.t==="margin"?" pt":"%")+"</b><small>"+(r.t==="margin"?"FY20 to FY26":"about "+yr.toFixed(1)+"% a year")+"</small><em>"+word(tc)+"</em></td></tr>";
+});
+document.getElementById("yoy").innerHTML=h;
+})();
+</script>

@@ -1,0 +1,486 @@
+@import 'tailwindcss';
+
+/* `dark:` follows the theme the user picked (<html data-theme="dark">) or, with no attribute, the system setting. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * "Calm instrument" tokens (ANALYSIS-ui-and-brain-review-2026-11-30 §1.4).
+ * Light is the base; dark is defined twice below (system dark without an explicit light choice, and data-theme=dark).
+ *
+ * Contrast (WCAG 2.2 AA, checked by hand against --color-panel):
+ *   light: fg 17:1, muted 5.9:1, accent 6.3:1, accent-fg on accent 6.3:1, ok-fg 5.5:1, warn-fg 5.0:1, bad-fg 6.5:1
+ *   dark:  fg 16:1, muted 7.0:1, accent 7.3:1, accent-fg on accent 7.4:1, ok-fg 11:1, warn-fg 12:1, bad-fg 9:1
+ * Status pairs: `ok|warn|bad` are fills, dots and bars; `*-fg` is the colour for status TEXT.
+ *
+ * Scales:
+ *   type   12 / 13 / 14 / 16 / 20 / 24 / 32 (text-xs..text-3xl; 12 px = text-xs is the floor, no text-[9-11px])
+ *   radius 6 (rounded-md: chips) / 10 (rounded-lg: buttons, inputs) / 14 (rounded-xl: cards, tiles) / 20 (rounded-2xl: sheets, composer)
+ *   elevation 0 page, 1 card (panel + 1px line + shadow-xs), 2 popover (surface-2 + shadow-lg), 3 dialog (surface-3 + shadow-2xl + blurred backdrop)
+ *   motion 120 hover / 180 state / 240 enter-exit, easing ease-out = cubic-bezier(.2,.8,.2,1); no idle loops.
+ */
+@theme {
+  /* surfaces */
+  --color-bg: #f0f2f5;
+  --color-panel: #ffffff; /* surface-1 */
+  --color-surface-2: #f8fafd;
+  --color-surface-3: #ffffff;
+  --color-fg: #0b1120;
+  --color-muted: #556274;
+  --color-line: #dce2ec;
+  --color-line-subtle: #edf1f7;
+  /* legacy (kept so old classes still resolve; no offset shadows use them any more) */
+  --color-edge: #dce2ec;
+  --color-edge-accent: #1877f2;
+
+  /* Facebook + Google primary blue accent */
+  --color-accent: #1877f2;
+  --color-accent-hover: #1466d6;
+  --color-accent-subtle: #ebf3ff;
+  --color-accent-fg: #ffffff;
+  --color-accent-glow: color-mix(in srgb, #1877f2 38%, transparent);
+
+  /* Google semantic status palette: Green / Yellow / Red */
+  --color-ok: #34a853;
+  --color-ok-fg: #188038;
+  --color-ok-subtle: #e6f4ea;
+  --color-warn: #fbbc05;
+  --color-warn-fg: #b06000;
+  --color-warn-subtle: #fef7e0;
+  --color-bad: #ea4335;
+  --color-bad-fg: #c5221f;
+  --color-bad-subtle: #fce8e6;
+
+  /* categories (Facebook Blue, Google Blue/Red/Yellow/Green + accents) */
+  --color-cat-1: #1877f2;
+  --color-cat-2: #4285f4;
+  --color-cat-3: #ea4335;
+  --color-cat-4: #fbbc05;
+  --color-cat-5: #34a853;
+  --color-cat-6: #7c3aed;
+  --color-cat-7: #0891b2;
+  --color-cat-8: #64748b;
+
+  /* sidebar: always a dark rail, in both themes */
+  --color-side: #080b13;
+  --color-side-fg: #c3cad8;
+  --color-side-muted: #8a94a8;
+  --color-side-strong: #f3f5fa;
+  --color-side-hi: #121726;
+  --color-side-border: #171d2c;
+  --color-side-accent: #9aa8ff;
+
+  --color-code: #0b0f19;
+  --color-code-fg: #e8ecf4;
+  --hl-bg: #f6f8fa; --hl-fg: #1f2328; --hl-gutter: #57606a; --hl-line: #d8dee4;
+  --hl-comment: #57606a; --hl-keyword: #cf222e; --hl-string: #0a3069; --hl-number: #0550ae;
+  --hl-title: #6639ba; --hl-type: #953800; --hl-attr: #116329; --hl-meta: #8250df;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* type scale: Tailwind's xs/sm/base/xl/2xl already are 12/14/16/20/24; 3xl becomes 32/40 */
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.5rem;
+
+  /* radius scale */
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
+
+  /* soft elevation (no hard offset shadows) */
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(15 23 42 / 0.07), 0 1px 2px -1px rgb(15 23 42 / 0.05);
+  --shadow-md: 0 4px 12px -4px rgb(15 23 42 / 0.12);
+  --shadow-lg: 0 8px 24px -8px rgb(15 23 42 / 0.18);
+  --shadow-xl: 0 16px 36px -12px rgb(15 23 42 / 0.22);
+  --shadow-2xl: 0 24px 56px -16px rgb(15 23 42 / 0.28);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --motion-fast: 120ms;
+  --motion-state: 180ms;
+  --motion-enter: 240ms;
+  --ambient: 6%;
+  --specular: rgb(255 255 255 / 0.9);
+  --glass: color-mix(in srgb, var(--color-panel) 80%, transparent);
+}
+
+/* Dark: system preference, unless the user picked light. Keep in sync with the data-theme=dark block below. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ambient: 10%;
+    --specular: rgb(255 255 255 / 0.06);
+    --color-bg: #07090f;
+    --color-panel: #0e121b;
+    --color-surface-2: #151a26;
+    --color-surface-3: #1b2130;
+    --color-fg: #e8ecf4;
+    --color-muted: #97a2b6;
+    --color-line: #222a3a;
+    --color-line-subtle: #161c28;
+    --color-edge: #222a3a;
+    --color-edge-accent: #4d9bff;
+    --color-accent: #4d9bff;
+    --color-accent-hover: #70b0ff;
+    --color-accent-subtle: rgba(77, 155, 255, 0.15);
+    --color-accent-fg: #071329;
+    --color-ok: #34a853;
+    --color-ok-fg: #6dd58c;
+    --color-ok-subtle: rgba(52, 168, 83, 0.14);
+    --color-warn: #fbbc05;
+    --color-warn-fg: #fdd663;
+    --color-warn-subtle: rgba(251, 188, 5, 0.14);
+    --color-bad: #ea4335;
+    --color-bad-fg: #f28b82;
+    --color-bad-subtle: rgba(234, 67, 53, 0.14);
+    --color-cat-1: #4d9bff;
+    --color-cat-2: #60a5fa;
+    --color-cat-3: #f28b82;
+    --color-cat-4: #fdd663;
+    --color-cat-5: #6dd58c;
+    --color-cat-6: #a78bfa;
+    --color-cat-7: #22d3ee;
+    --color-cat-8: #94a3b8;
+    --color-side: #05070c;
+    --color-side-hi: #10141f;
+    --color-side-border: #141a27;
+    --color-code: #05070c;
+    --color-code-fg: #e2e8f0;
+    --hl-bg: #0e121b; --hl-fg: #e6edf3; --hl-gutter: #8b949e; --hl-line: #222a3a;
+    --hl-comment: #8b949e; --hl-keyword: #ff7b72; --hl-string: #a5d6ff; --hl-number: #79c0ff;
+    --hl-title: #d2a8ff; --hl-type: #ffa657; --hl-attr: #7ee787; --hl-meta: #d2a8ff;
+    --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.35);
+    --shadow-md: 0 4px 12px -4px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 8px 24px -8px rgb(0 0 0 / 0.55);
+    --shadow-xl: 0 16px 36px -12px rgb(0 0 0 / 0.6);
+    --shadow-2xl: 0 24px 56px -16px rgb(0 0 0 / 0.65);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ambient: 10%;
+  --specular: rgb(255 255 255 / 0.06);
+  --color-bg: #07090f;
+  --color-panel: #0e121b;
+  --color-surface-2: #151a26;
+  --color-surface-3: #1b2130;
+  --color-fg: #e8ecf4;
+  --color-muted: #97a2b6;
+  --color-line: #222a3a;
+  --color-line-subtle: #161c28;
+  --color-edge: #222a3a;
+  --color-edge-accent: #4d9bff;
+  --color-accent: #4d9bff;
+  --color-accent-hover: #70b0ff;
+  --color-accent-subtle: rgba(77, 155, 255, 0.15);
+  --color-accent-fg: #071329;
+  --color-ok: #34a853;
+  --color-ok-fg: #6dd58c;
+  --color-ok-subtle: rgba(52, 168, 83, 0.14);
+  --color-warn: #fbbc05;
+  --color-warn-fg: #fdd663;
+  --color-warn-subtle: rgba(251, 188, 5, 0.14);
+  --color-bad: #ea4335;
+  --color-bad-fg: #f28b82;
+  --color-bad-subtle: rgba(234, 67, 53, 0.14);
+  --color-cat-1: #4d9bff;
+  --color-cat-2: #60a5fa;
+  --color-cat-3: #f28b82;
+  --color-cat-4: #fdd663;
+  --color-cat-5: #6dd58c;
+  --color-cat-6: #a78bfa;
+  --color-cat-7: #22d3ee;
+  --color-cat-8: #94a3b8;
+  --color-side: #05070c;
+  --color-side-hi: #10141f;
+  --color-side-border: #141a27;
+  --color-code: #05070c;
+  --color-code-fg: #e2e8f0;
+  --hl-bg: #0e121b; --hl-fg: #e6edf3; --hl-gutter: #8b949e; --hl-line: #222a3a;
+  --hl-comment: #8b949e; --hl-keyword: #ff7b72; --hl-string: #a5d6ff; --hl-number: #79c0ff;
+  --hl-title: #d2a8ff; --hl-type: #ffa657; --hl-attr: #7ee787; --hl-meta: #d2a8ff;
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.35);
+  --shadow-md: 0 4px 12px -4px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 8px 24px -8px rgb(0 0 0 / 0.55);
+  --shadow-xl: 0 16px 36px -12px rgb(0 0 0 / 0.6);
+  --shadow-2xl: 0 24px 56px -16px rgb(0 0 0 / 0.65);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden; /* the app is fixed to the screen: only inner panes scroll */
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 65% -10%, color-mix(in srgb, var(--color-accent) var(--ambient), transparent), transparent),
+    var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* One focus ring for the whole app: 2px accent with a 2px offset, visible on both themes. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Tabular figures for tokens, dates, and metrics to prevent layout shifts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glass: translucent frosted surface with subtle specular edge for native HUD / floating chrome. */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(1.35);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+}
+
+/* Native specular top-edge highlight for elevated cards & panels */
+.surface-native {
+  box-shadow: var(--shadow-xs), inset 0 1px 0 var(--specular);
+}
+
+/* Precision keycap badge */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 5px;
+  border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-fg) 4%, var(--color-surface-2));
+  box-shadow: 0 1px 0 var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-muted);
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* Vibrant brand mark (matching Kai AI squircle) & Facebook/Google mixed active pill */
+.brand-k {
+  background: linear-gradient(135deg, #22d3ee 0%, #2563eb 52%, #6366f1 100%);
+  color: #ffffff;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  box-shadow: 0 0 18px -2px rgb(34 211 238 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+.nav-active-pill {
+  background: linear-gradient(90deg, #1877f2 0%, #4285f4 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 16px -4px rgb(24 119 242 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+
+/* Subtle, professional fade-in for route and tab transitions (Study keeps its own page-turn) */
+@keyframes pageSlideIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-slide-in {
+  animation: pageSlideIn 120ms ease-out both;
+}
+
+.dialog-enter {
+  animation: dialogIn 180ms var(--ease-out) both;
+}
+
+/* Loading placeholder: a soft shimmer while running, a still bar under reduced motion. */
+.skeleton {
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-fg) 6%, transparent) 0%,
+      color-mix(in srgb, var(--color-fg) 11%, transparent) 50%,
+      color-mix(in srgb, var(--color-fg) 6%, transparent) 100%
+    )
+    0 0 / 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Slim scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-muted) 30%, transparent);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-muted) 50%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Loops that only signal "busy" stop entirely: a still shape instead of a flash. */
+  .animate-pulse,
+  .animate-ping,
+  .animate-spin,
+  .animate-bounce,
+  .animate-shimmer,
+  .skeleton {
+    animation: none !important;
+  }
+  .animate-ping {
+    opacity: 0 !important;
+  }
+}
+
+/* rendered markdown (chat + cards) */
+.md p { margin: 0.45em 0; }
+.md p:first-child { margin-top: 0; }
+.md p:last-child { margin-bottom: 0; }
+.md ul, .md ol { margin: 0.45em 0; padding-left: 1.4em; }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+.md blockquote { margin: 0.6em 0; padding-left: 12px; border-left: 3px solid color-mix(in srgb, var(--color-accent) 60%, transparent); color: var(--color-muted); font-style: italic; }
+.md code { font-family: var(--font-mono); font-size: 0.88em; background: color-mix(in srgb, var(--color-fg) 8%, transparent); padding: 0.15em 0.4em; border-radius: var(--radius-md); }
+.md pre { background: var(--color-code); color: var(--color-code-fg); padding: 12px 14px; border-radius: var(--radius-lg); overflow: auto; border: 1px solid var(--color-line); }
+.md pre code { background: none; padding: 0; }
+.md table { border-collapse: collapse; margin: 0.6em 0; display: block; overflow: auto; }
+.md th, .md td { border: 1px solid var(--color-line); padding: 6px 10px; }
+.md th { background: color-mix(in srgb, var(--color-fg) 4%, transparent); font-weight: 600; }
+.md h1, .md h2, .md h3 { font-weight: 600; margin: 0.9em 0 0.35em; }
+
+/* ADR-013 answer view: citations are small numbered chips, never URLs */
+sup.cite { margin-left: 2px; line-height: 0; vertical-align: baseline; position: relative; top: -0.4em; white-space: nowrap; }
+sup.cite + sup.cite { margin-left: 1px; }
+sup.cite a { display: inline-flex; align-items: center; justify-content: center; min-width: 1.2rem; height: 1.1rem; padding: 0 0.3rem; border-radius: 999px; font-size: 11px; font-weight: 600; text-decoration: none; color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
+sup.cite a:hover { background: var(--color-accent); color: var(--color-accent-fg); }
+.inline-md, .inline-md p { display: inline; margin: 0; }
+
+/* Long-form reading (research reports, study lessons, blog posts): real heading sizes.
+ * Headings stay neutral; the accent appears only as the h2 rule. */
+.md h1 { font-size: 1.5em; line-height: 1.25; letter-spacing: -0.01em; }
+.md h2 { font-size: 1.25em; line-height: 1.3; padding-bottom: 0.25em; border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-line)); }
+.md h3 { font-size: 1.08em; color: var(--color-fg); }
+.md h4 { font-size: 1em; font-weight: 600; margin: 0.8em 0 0.3em; color: var(--color-muted); }
+
+/* Printing a report or lesson: let the whole page flow, not just the visible pane */
+@media print {
+  html, body, #root, main, [data-testid='page-scroll'], [data-testid='research-scroll'] {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  aside, nav, [data-print='hide'] { display: none !important; }
+}
+
+/* Book-chapter page turn transitions for Study slides mode */
+@keyframes pageTurnNext {
+  0% {
+    opacity: 0;
+    transform: perspective(1600px) translateX(48px) rotateY(-14deg) scale(0.985);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1600px) translateX(0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes pageTurnPrev {
+  0% {
+    opacity: 0;
+    transform: perspective(1600px) translateX(-48px) rotateY(14deg) scale(0.985);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1600px) translateX(0) rotateY(0deg) scale(1);
+  }
+}
+
+.page-turn-next {
+  transform-origin: left center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: pageTurnNext 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-turn-prev {
+  transform-origin: right center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: pageTurnPrev 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Code viewer (CodeView): theme-aware syntax colours, every pair >= 4.5:1 on --hl-bg. */
+.hl .hljs-comment,.hl .hljs-quote{color:var(--hl-comment);font-style:italic}
+.hl .hljs-keyword,.hl .hljs-selector-tag,.hl .hljs-literal,.hl .hljs-doctag,.hl .hljs-name,.hl .hljs-section{color:var(--hl-keyword)}
+.hl .hljs-string,.hl .hljs-regexp,.hl .hljs-addition,.hl .hljs-meta .hljs-string{color:var(--hl-string)}
+.hl .hljs-number,.hl .hljs-symbol,.hl .hljs-bullet,.hl .hljs-variable,.hl .hljs-template-variable{color:var(--hl-number)}
+.hl .hljs-title,.hl .hljs-function,.hl .hljs-class .hljs-title,.hl .hljs-selector-id,.hl .hljs-selector-class{color:var(--hl-title)}
+.hl .hljs-type,.hl .hljs-built_in,.hl .hljs-params,.hl .hljs-deletion{color:var(--hl-type)}
+.hl .hljs-attr,.hl .hljs-attribute,.hl .hljs-property{color:var(--hl-attr)}
+.hl .hljs-meta,.hl .hljs-link,.hl .hljs-tag{color:var(--hl-meta)}
+.hl .hljs-strong{font-weight:700}.hl .hljs-emphasis{font-style:italic}

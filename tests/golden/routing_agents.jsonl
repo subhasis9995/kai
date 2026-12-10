@@ -1,0 +1,15 @@
+{"id": "ag001", "text": "make me a reusable agent that checks freelancer tax rules", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag002", "text": "create a new specialist agent for reviewing contracts", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag003", "text": "I want a new agent that summarises legal documents", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag004", "text": "change my tax checker agent so it also lists penalties", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag005", "text": "delete the contract reviewer agent", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag006", "text": "restore the agent I deleted yesterday", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag007", "text": "add a custom agent for fact checking press releases", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag008", "text": "set up a saved agent that triages bug reports", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag009", "text": "improve my research agent so it cites better", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag010", "text": "create a reusable agent for reviewing pull requests", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag011", "text": "design a new specialist agent for budget analysis", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag012", "text": "update the tax checker agent to also cover Spain", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag013", "text": "remove my old summarizer agent", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag014", "text": "save a new agent that writes release notes", "lang": "en", "form": "plain", "expect": ["agent_author"]}
+{"id": "ag015", "text": "make a new agent for checking invoices", "lang": "en", "form": "plain", "expect": ["agent_author"]}

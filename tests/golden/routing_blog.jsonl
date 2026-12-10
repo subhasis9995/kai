@@ -1,0 +1,14 @@
+{"id": "b001", "text": "write a technical blog on Kafka rebalancing protocols", "lang": "en", "form": "plain", "expect": ["blog_write"]}
+{"id": "b002", "text": "create a technical blog on microservices communication", "lang": "en", "form": "plain", "expect": ["blog_write"]}
+{"id": "b003", "text": "draft a technical blog about Raft consensus algorithm", "lang": "en", "form": "plain", "expect": ["blog_write"]}
+{"id": "b004", "text": "write a deep dive article on Postgres B-tree indexes", "lang": "en", "form": "plain", "expect": ["blog_write"]}
+{"id": "b005", "text": "draft a medium post on Kubernetes operator pattern", "lang": "en", "form": "plain", "expect": ["blog_write"]}
+{"id": "b006", "text": "write a tutorial on Go concurrency patterns", "lang": "en", "form": "plain", "expect": ["blog_write"]}
+{"id": "b007", "text": "generate an engineering blog on distributed locking with Redis", "lang": "en", "form": "plain", "expect": ["blog_write"]}
+{"id": "b008", "text": "/blog Kafka cooperative rebalancing", "lang": "en", "form": "slash", "expect": ["blog_write"]}
+{"id": "b009", "text": "/blog Rust async runtime internals", "lang": "en", "form": "slash", "expect": ["blog_write"]}
+{"id": "b010", "text": "একটি টেকনিক্যাল ব্লগ লেখো Kafka rebalancing নিয়ে", "lang": "bn", "form": "plain", "expect": ["blog_write"]}
+{"id": "b011", "text": "ডকার আর্কিটেকচার নিয়ে ব্লগ লেখো", "lang": "bn", "form": "plain", "expect": ["blog_write"]}
+{"id": "b012", "text": "write a blog on jev", "lang": "en", "form": "plain", "expect": ["blog_write"]}
+{"id": "b013", "text": "write me a blog about Kubernetes operators", "lang": "en", "form": "plain", "expect": ["blog_write"]}
+{"id": "b014", "text": "can you draft a short blog on Redis streams", "lang": "en", "form": "plain", "expect": ["blog_write"]}

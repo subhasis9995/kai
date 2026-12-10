@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "status": "active",
+  "uses": 0,
+  "success_rate": 1.0,
+  "source": "hand",
+  "kind": "markdown",
+  "hash": "b5024dc6af1ff17e5647ab190cd5e3ce38c248c76ef9e041088f63e994ce4054",
+  "provenance": {
+    "created_by": "kai",
+    "source_task_id": null,
+    "created_at": "2026-12-04T06:17:16.199607+00:00"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "timestamp": 1790430076.327596,
+  "all_passed": true,
+  "results": [
+    {
+      "metric": "idle_rss",
+      "value": 25.61,
+      "unit": "MB",
+      "budget": 250.0,
+      "passed": true
+    },
+    {
+      "metric": "browser_cold_start",
+      "value": 0.683,
+      "unit": "s",
+      "budget": 4.0,
+      "passed": true
+    },
+    {
+      "metric": "snapshot_latency",
+      "value": 9.22,
+      "unit": "ms",
+      "budget": 500.0,
+      "passed": true,
+      "elements_found": 5
+    },
+    {
+      "metric": "first_token_latency",
+      "value": 50.26,
+      "unit": "ms",
+      "budget": 1500.0,
+      "passed": true
+    },
+    {
+      "metric": "gpu_contention_single_resident",
+      "value": "unloaded_conflicting_model",
+      "unloaded": [
+        [
+          "ollama",
+          "llama3:8b"
+        ]
+      ],
+      "passed": true
+    }
+  ]
+}

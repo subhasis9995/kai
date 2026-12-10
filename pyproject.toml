@@ -1,0 +1,78 @@
+[project]
+name = "kai"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.0",
+    "httpx>=0.27",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+    "litellm",
+    "ddgs",
+    "psutil",
+    "tzdata",
+    "faster-whisper",
+    "playwright>=1.5",
+    "pypdf>=5",
+    "pypdfium2>=4",
+    "aiofiles>=24",
+    "uiautomation>=2.0.29",
+    "comtypes>=1.4.17",
+    "cryptography>=42",
+    "google-genai>=1.0",
+    "edge-tts>=7",   # optional natural Indian voice for the study read-aloud; the reader falls back to browser voices without it
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=1.0", "ruff", "pyinstaller", "reportlab>=4"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/backend/kai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src/backend", "."]
+markers = [
+    "live: hits real CLIs/network/keys (opt-in: -m live)",
+    "slow: takes more than a few seconds",
+    "fast: zero I/O in-memory unit tests (< 5s)",
+    "subsystem: SQLite operations, internal process managers, state machines (< 30s)",
+    "integration: real Ollama models, external subprocesses, network mocks",
+]
+addopts = "-m 'not live'"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 160
+src = ["src/backend", "tests"]
+
+[tool.ruff.lint]
+select = ["ASYNC", "TID251", "E722", "S110", "B012", "B904", "F", "I", "UP", "PERF", "B", "PLC0415"]
+ignore = ["B008"]  # FastAPI idiom: File(...)/Form(...)/Depends(...) as defaults is the framework's own pattern
+
+# Async gate: blocking primitives are banned in favour of kai.aio (run_blocking/run_process/TaskSupervisor).
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"time.sleep" = { msg = "use `await asyncio.sleep` (or aio.run_blocking for legacy sync code)" }
+"subprocess.run" = { msg = "use aio.run_process" }
+"subprocess.Popen" = { msg = "use asyncio.create_subprocess_exec / aio.run_process" }
+"subprocess.check_output" = { msg = "use aio.run_process" }
+"subprocess.check_call" = { msg = "use aio.run_process" }
+"requests" = { msg = "use kai.net (httpx.AsyncClient)" }
+"threading.Thread" = { msg = "use aio.TaskSupervisor / asyncio tasks / aio.run_blocking" }
+"threading.Timer" = { msg = "use aio.periodic / asyncio.sleep in a supervised task" }
+"concurrent.futures.ThreadPoolExecutor" = { msg = "use aio.run_blocking / aio.gather_bounded" }
+"sqlite3.connect" = { msg = "use aiosqlite or aio.run_blocking" }
+
+[tool.ruff.lint.per-file-ignores]
+"src/backend/kai/aio.py" = ["TID251", "ASYNC109"]
+"src/backend/kai/setup.py" = ["TID251"]   # installer: stdlib only, runs before Kai's dependencies (kai.aio) exist
+"src/tools/setup_kai.py" = ["TID251"]
+"src/backend/kai/log.py" = ["TID251"]   # QueueListener thread is the sanctioned logging IO thread
+"tests/**" = ["TID251", "S110", "ASYNC", "B011", "B017", "B018", "PLC0415"]  # test idiom + intentional local imports for isolation/mocking

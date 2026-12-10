@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{SYMBOL}} Review</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5d6670;--line:#e3e6ea;--good:#117a45;--goodbg:#e4f5ec;--warn:#9a6700;--warnbg:#fff3d6;--bad:#b42318;--badbg:#fde8e6;--accent:#2557d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101216;--card:#181b21;--text:#e8eaed;--muted:#9aa3ad;--line:#2a2f37;--good:#5fd39a;--goodbg:#12301f;--warn:#f0c15a;--warnbg:#3a2e0e;--bad:#ff8a80;--badbg:#3b1815;--accent:#7ea2ff}}
+:root[data-theme="dark"]{--bg:#101216;--card:#181b21;--text:#e8eaed;--muted:#9aa3ad;--line:#2a2f37;--good:#5fd39a;--goodbg:#12301f;--warn:#f0c15a;--warnbg:#3a2e0e;--bad:#ff8a80;--badbg:#3b1815;--accent:#7ea2ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{font-size:1.05rem;margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px}
+.tag.good{background:var(--goodbg);color:var(--good)}
+.tag.warn{background:var(--warnbg);color:var(--warn)}
+.tag.bad{background:var(--badbg);color:var(--bad)}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.muted{color:var(--muted);font-size:.85rem}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:10px}
+.kv div{background:var(--bg);border-radius:8px;padding:8px 10px}
+.kv b{display:block;font-size:1.05rem}.kv span{font-size:.75rem;color:var(--muted)}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
+.tl li{list-style:none;position:relative}
+.tl li::before{content:"";position:absolute;left:-20px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.tl li.up::before{background:var(--good)}.tl li.down::before{background:var(--bad)}
+.verdict{border:2px solid var(--accent)}
+.verdict .big{font-size:1.5rem;font-weight:700;color:var(--accent)}
+.score{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0}
+.bar{height:6px;background:var(--line);border-radius:4px;grid-column:1/-1;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>{{COMPANY}} ({{SYMBOL}})</h1>
+<div class="sub">NSE/BSE &middot; as of {{DATE}} &middot; prices move, re-check before acting</div>
+
+<!-- Repeat per card. tag class: good | warn | bad -->
+<section class="card" id="snapshot">
+  <h2>1. Snapshot <span class="tag good">{{TAG}}</span></h2>
+  <div class="kv">
+    <div><b>{{PRICE}}</b><span>Price</span></div>
+    <div><b>{{MCAP}}</b><span>Market cap</span></div>
+    <div><b>{{RANGE52}}</b><span>52-week range</span></div>
+    <div><b>{{HOLDING}}</b><span>Promoter / FII / DII</span></div>
+  </div>
+  <ul><li>{{point}}</li></ul>
+</section>
+
+<!-- 2 Business quality, 3 Fundamentals, 4 Balance sheet, 5 Valuation: same card pattern -->
+
+<section class="card" id="timeline">
+  <h2>6. Last 2 years: ups and downs <span class="tag warn">{{TAG}}</span></h2>
+  <ul class="tl">
+    <li class="up"><b>{{MMM YYYY}}</b> {{event}} &middot; {{price reaction}}</li>
+    <li class="down"><b>{{MMM YYYY}}</b> {{event}} &middot; {{price reaction}}</li>
+  </ul>
+</section>
+
+<!-- 7 Management and governance, 8 Outside forces (event, effect, +/-, size) -->
+
+<section class="card" id="risks">
+  <h2>9. Risks vs catalysts</h2>
+  <div class="two">
+    <div><b>Risks</b><ul><li>{{risk + trigger}}</li></ul></div>
+    <div><b>Catalysts</b><ul><li>{{catalyst + trigger}}</li></ul></div>
+  </div>
+</section>
+
+<section class="card verdict" id="verdict">
+  <h2>10. Expert verdict</h2>
+  <div class="big">{{VERDICT}} &middot; {{TOTAL}}/10</div>
+  <div class="muted">Confidence {{CONF}} &middot; Horizon {{HORIZON}}</div>
+  <ul><li><b>If you do not own it:</b> {{action}}</li><li><b>If you own it:</b> {{action}}</li><li><b>Becomes a BUY / SELL if:</b> {{trigger}}</li></ul>
+  <h3>When to exit</h3>
+  <ul><li><b>Stop-loss:</b> {{level}}</li><li><b>Book profit:</b> {{zone + assumption}}</li><li><b>Leave regardless of price if:</b> {{thesis-break events}}</li><li><b>Next review:</b> {{date}}</li></ul>
+  <div class="score">
+    <span>Business quality</span><b>{{n}}/10</b><div class="bar"><i style="width:{{n0}}0%"></i></div>
+    <!-- Growth, Balance sheet, Valuation, Management, Outside forces -->
+  </div>
+  <ul><li>{{thesis line 1}}</li><li>{{line 2}}</li><li>{{line 3}}</li></ul>
+  <p><b>What would change my mind:</b> {{text}}</p>
+  <p class="muted">Research aid from public web data, not licensed investment advice. Sources: {{short list with dates}}.</p>
+</section>
+</main>
+</body>
+</html>

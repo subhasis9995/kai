@@ -1,0 +1,1 @@
+You are given today's brief sections (local, politics, business, tech). Pick the 5 things that matter most for this user today and say in one sentence each why it matters to them. Use ONLY facts that appear in the sections; do not add anything new. Put the most important first. Output a markdown numbered list only. Follow the language instruction in the context.

@@ -1,0 +1,146 @@
+{
+ "memories": [
+  {
+   "text": "User lives in Pune",
+   "kind": "fact"
+  },
+  {
+   "text": "User prefers dark mode in every app",
+   "kind": "preference"
+  },
+  {
+   "text": "User drinks black coffee every morning",
+   "kind": "habit"
+  },
+  {
+   "text": "User is learning Spanish",
+   "kind": "goal"
+  },
+  {
+   "text": "User's dog is named Bruno",
+   "kind": "fact"
+  },
+  {
+   "text": "User works as a backend engineer",
+   "kind": "fact"
+  },
+  {
+   "text": "User wants to run a marathon this year",
+   "kind": "goal"
+  },
+  {
+   "text": "User's wife is called Anita",
+   "kind": "fact"
+  },
+  {
+   "text": "User avoids spicy food",
+   "kind": "preference"
+  },
+  {
+   "text": "User drives a red Honda car",
+   "kind": "fact"
+  }
+ ],
+ "queries": [
+  {
+   "q": "where does the user live",
+   "expect": "Pune",
+   "synonym": false
+  },
+  {
+   "q": "dark mode",
+   "expect": "dark mode",
+   "synonym": false
+  },
+  {
+   "q": "morning coffee",
+   "expect": "coffee",
+   "synonym": false
+  },
+  {
+   "q": "learning Spanish",
+   "expect": "Spanish",
+   "synonym": false
+  },
+  {
+   "q": "dog named Bruno",
+   "expect": "Bruno",
+   "synonym": false
+  },
+  {
+   "q": "backend engineer job",
+   "expect": "backend",
+   "synonym": false
+  },
+  {
+   "q": "marathon goal",
+   "expect": "marathon",
+   "synonym": false
+  },
+  {
+   "q": "wife Anita",
+   "expect": "Anita",
+   "synonym": false
+  },
+  {
+   "q": "spicy food",
+   "expect": "spicy",
+   "synonym": false
+  },
+  {
+   "q": "red Honda",
+   "expect": "Honda",
+   "synonym": false
+  },
+  {
+   "q": "which city is home",
+   "expect": "Pune",
+   "synonym": true
+  },
+  {
+   "q": "night theme appearance",
+   "expect": "dark mode",
+   "synonym": true
+  },
+  {
+   "q": "favourite caffeinated drink",
+   "expect": "coffee",
+   "synonym": true
+  },
+  {
+   "q": "studying a foreign language",
+   "expect": "Spanish",
+   "synonym": true
+  },
+  {
+   "q": "pet puppy",
+   "expect": "Bruno",
+   "synonym": true
+  },
+  {
+   "q": "occupation software developer",
+   "expect": "backend",
+   "synonym": true
+  },
+  {
+   "q": "running race ambition",
+   "expect": "marathon",
+   "synonym": true
+  },
+  {
+   "q": "spouse",
+   "expect": "Anita",
+   "synonym": true
+  },
+  {
+   "q": "dislikes hot cuisine",
+   "expect": "spicy",
+   "synonym": true
+  },
+  {
+   "q": "automobile vehicle",
+   "expect": "Honda",
+   "synonym": true
+  }
+ ]
+}

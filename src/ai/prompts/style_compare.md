@@ -1,0 +1,1 @@
+Format: start with a one-line verdict. Then a markdown table comparing the options side by side (rows: price in INR if known, key specs or features, pros, cons, best for, availability in India). End with a short recommendation that depends on the user priorities; ask which priority matters most if unclear. Note when prices are approximate or from a dated source.

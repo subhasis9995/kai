@@ -1,0 +1,15 @@
+{"id": "tm001", "text": "get a team of agents to brainstorm names for my app", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm002", "text": "use a swarm of agents to research the best laptops", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm003", "text": "brainstorm ideas for a side project from several different angles", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm004", "text": "review this plan from several perspectives", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm005", "text": "I want a group of agents to review my architecture", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm006", "text": "assemble a team of researchers to compare vector databases", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm007", "text": "look at my pricing from multiple angles", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm008", "text": "get a team of reviewers to critique this proposal", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm009", "text": "spin up a team of agents and brainstorm a launch plan", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm010", "text": "brainstorm business ideas using multiple independent perspectives", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm011", "text": "analyse this migration from different angles with a team of agents", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm012", "text": "use a team of agents to evaluate three frameworks", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm013", "text": "have a swarm of agents brainstorm taglines from several angles", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm014", "text": "I need a team of agents for researching competitors", "lang": "en", "form": "plain", "expect": ["team_run"]}
+{"id": "tm015", "text": "evaluate these options from all angles using a team of agents", "lang": "en", "form": "plain", "expect": ["team_run"]}

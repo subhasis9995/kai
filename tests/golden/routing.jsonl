@@ -1,0 +1,78 @@
+{"id": "r001", "text": "can you do a stock analysis of Reliance", "lang": "en", "form": "plain", "expect": ["stock_analysis"]}
+{"id": "r002", "text": "should I buy Tata Motors shares? give me a full review", "lang": "en", "form": "plain", "expect": ["stock_analysis"]}
+{"id": "r003", "text": "review HDFC Bank stock fundamentals and news", "lang": "en", "form": "plain", "expect": ["stock_analysis"]}
+{"id": "r004", "text": "/stock Reliance", "lang": "en", "form": "slash", "expect": ["stock_analysis"]}
+{"id": "r005", "text": "Reliance share price now", "lang": "en", "form": "plain", "expect": ["market_quote"]}
+{"id": "r006", "text": "what is infosys trading at today", "lang": "en", "form": "plain", "expect": ["market_quote"]}
+{"id": "r007", "text": "আজ রিলায়েন্সের শেয়ারের দাম কত", "lang": "bn", "form": "plain", "expect": ["market_quote"]}
+{"id": "r008", "text": "টাটা মোটরসের শেয়ার কি কেনা উচিত? পুরো বিশ্লেষণ দাও", "lang": "bn", "form": "plain", "expect": ["stock_analysis"]}
+{"id": "r009", "text": "any mail from Rahul this week?", "lang": "en", "form": "plain", "expect": ["mail_search"]}
+{"id": "r010", "text": "show my unread emails", "lang": "en", "form": "plain", "expect": ["mail_search"]}
+{"id": "r011", "text": "/mail from:boss", "lang": "en", "form": "slash", "expect": ["mail_search"]}
+{"id": "r012", "text": "what did the bank's last email say", "lang": "en", "form": "plain", "expect": ["mail_search", "mail_read_thread"]}
+{"id": "r013", "text": "draft a reply to Priya saying I will join at 5", "lang": "en", "form": "plain", "expect": ["mail_draft", "mail_search"]}
+{"id": "r014", "text": "রাহুলের কোনো মেইল এসেছে?", "lang": "bn", "form": "plain", "expect": ["mail_search"]}
+{"id": "r015", "text": "what's on my calendar tomorrow", "lang": "en", "form": "plain", "expect": ["cal_list"]}
+{"id": "r016", "text": "/agenda", "lang": "en", "form": "slash", "expect": ["cal_list"]}
+{"id": "r017", "text": "find me a free hour on Friday afternoon", "lang": "en", "form": "plain", "expect": ["cal_find_free"]}
+{"id": "r018", "text": "book a meeting with Amit on Monday 11am", "lang": "en", "form": "plain", "expect": ["cal_create", "cal_find_free"]}
+{"id": "r019", "text": "কাল আমার কী কী মিটিং আছে", "lang": "bn", "form": "plain", "expect": ["cal_list"]}
+{"id": "r020", "text": "trains from Howrah to Puri", "lang": "en", "form": "plain", "expect": ["web_search"]}
+{"id": "r021", "text": "latest news on the Gemini 3 launch", "lang": "en", "form": "plain", "expect": ["web_search"]}
+{"id": "r022", "text": "/search best budget phones 2026", "lang": "en", "form": "slash", "expect": ["web_search"]}
+{"id": "r023", "text": "weather in Kolkata today", "lang": "en", "form": "plain", "expect": ["web_search"]}
+{"id": "r024", "text": "summarise this page https://example.com/post", "lang": "en", "form": "plain", "expect": ["read_page"]}
+{"id": "r025", "text": "হাওড়া থেকে পুরী ট্রেন কোনগুলো", "lang": "bn", "form": "plain", "expect": ["web_search"]}
+{"id": "r026", "text": "usd to inr rate right now", "lang": "en", "form": "plain", "expect": ["web_search", "market_quote"]}
+{"id": "r027", "text": "what did I tell you about my daughter's school", "lang": "en", "form": "plain", "expect": ["recall_memory"]}
+{"id": "r028", "text": "what do you know about me", "lang": "en", "form": "plain", "expect": ["recall_memory"]}
+{"id": "r029", "text": "find the rent agreement in my documents", "lang": "en", "form": "plain", "expect": ["search_docs", "doc_list"]}
+{"id": "r031", "text": "what does my insurance policy pdf say about dental", "lang": "en", "form": "plain", "expect": ["search_docs", "doc_read_text"]}
+{"id": "r032", "text": "আমার ভাড়ার চুক্তিটা খুঁজে দাও", "lang": "bn", "form": "plain", "expect": ["search_docs", "doc_list"]}
+{"id": "r033", "text": "how am I doing on my goals", "lang": "en", "form": "plain", "expect": ["thread_list"]}
+{"id": "r034", "text": "/thread Learn Rust this year", "lang": "en", "form": "slash", "expect": ["thread_capture"]}
+{"id": "r035", "text": "set a goal to run a half marathon by March", "lang": "en", "form": "plain", "expect": ["thread_capture"]}
+{"id": "r036", "text": "remind me to pay the electricity bill", "lang": "en", "form": "plain", "expect": ["todo_add"]}
+{"id": "r037", "text": "what's on my to-do list", "lang": "en", "form": "plain", "expect": ["todo_list"]}
+{"id": "r038", "text": "every morning at 8 send me a motivational quote", "lang": "en", "form": "plain", "expect": ["routine_create"]}
+{"id": "r040", "text": "tell me when the iPhone 17 price drops on Flipkart", "lang": "en", "form": "plain", "expect": ["watch_create"]}
+{"id": "r041", "text": "প্রতিদিন সকাল ৮টায় আমাকে একটা জোক পাঠাও", "lang": "bn", "form": "plain", "expect": ["routine_create"]}
+{"id": "r042", "text": "how much did I spend on food last month", "lang": "en", "form": "plain", "expect": ["fin_summary"]}
+{"id": "r044", "text": "গত মাসে খাবারে কত খরচ হয়েছে", "lang": "bn", "form": "plain", "expect": ["fin_summary"]}
+{"id": "r045", "text": "open messo and find shoes under 500", "lang": "en", "form": "plain", "expect": ["browser_run"]}
+{"id": "r046", "text": "/browse book a cab on uber web", "lang": "en", "form": "slash", "expect": ["browser_run"]}
+{"id": "r047", "text": "go to irctc and check PNR 1234567890", "lang": "en", "form": "plain", "expect": ["browser_run"]}
+{"id": "r048", "text": "fix the failing test in my ai-automation repo", "lang": "en", "form": "plain", "expect": ["delegate", "code_task"]}
+{"id": "r049", "text": "refactor the parser module in C:/work/app to async", "lang": "en", "form": "plain", "expect": ["delegate", "code_task"]}
+{"id": "r050", "text": "/task write a python script that renames my photos by date", "lang": "en", "form": "slash", "expect": ["code_task", "delegate"]}
+{"id": "r051", "text": "open notepad and type my shopping list", "lang": "en", "form": "plain", "expect": ["desktop_run"]}
+{"id": "r052", "text": "make an image of a tiger reading a newspaper", "lang": "en", "form": "plain", "expect": ["image_generate"]}
+{"id": "r054", "text": "how did that last task go", "lang": "en", "form": "plain", "expect": ["task_status"]}
+{"id": "r055", "text": "what's the status of task #12", "lang": "en", "form": "plain", "expect": ["task_status"]}
+{"id": "r056", "text": "give me some new ideas to learn this week", "lang": "en", "form": "plain", "expect": ["explore_ideas", "idea_list", "web_search"]}
+{"id": "r057", "text": "hi", "lang": "en", "form": "plain", "expect": ["reply"]}
+{"id": "r058", "text": "thanks, that helped", "lang": "en", "form": "plain", "expect": ["reply"]}
+{"id": "r059", "text": "tell me a joke", "lang": "en", "form": "plain", "expect": ["get_joke", "reply"]}
+{"id": "r060", "text": "what is photosynthesis", "lang": "en", "form": "plain", "expect": ["reply"]}
+{"id": "r061", "text": "explain recursion simply", "lang": "en", "form": "plain", "expect": ["reply"]}
+{"id": "r062", "text": "নমস্কার", "lang": "bn", "form": "plain", "expect": ["reply"]}
+{"id": "r063", "text": "ধন্যবাদ", "lang": "bn", "form": "plain", "expect": ["reply"]}
+{"id": "r064", "text": "সালোকসংশ্লেষণ কী", "lang": "bn", "form": "plain", "expect": ["reply"]}
+{"id": "r065", "text": "show the full tool output ref=tc_0123456789ab", "lang": "en", "form": "plain", "expect": ["tool_output"]}
+{"id": "r066", "text": "promote the decisions of this run to memory", "lang": "en", "form": "plain", "expect": ["memory_promote"]}
+{"id": "r067", "text": "find my system RAM, hardware and GPU", "lang": "en", "form": "plain", "expect": ["host_query", "host_shell"]}
+{"id": "r068", "text": "how much disk space do I have left", "lang": "en", "form": "plain", "expect": ["host_query", "host_shell"]}
+{"id": "r069", "text": "create a folder called projects on my desktop", "lang": "en", "form": "plain", "expect": ["host_shell", "host_query"]}
+{"id": "r070", "text": "clean up the temp files on my computer", "lang": "en", "form": "plain", "expect": ["host_shell", "host_query"]}
+{"id": "r071", "text": "empty my recycle bin", "lang": "en", "form": "plain", "expect": ["host_shell", "host_query"]}
+{"id": "r072", "text": "flush dns to speed up my internet", "lang": "en", "form": "plain", "expect": ["host_shell", "host_query"]}
+{"id": "r073", "text": "/pc what GPU do I have", "lang": "en", "form": "slash", "expect": ["host_shell", "host_query"]}
+{"id": "r074", "text": "আমার কম্পিউটারের র‍্যাম কত", "lang": "bn", "form": "plain", "expect": ["host_query", "host_shell"]}
+{"id": "r075", "text": "check my work email for invoices", "lang": "en", "form": "plain", "expect": ["mail_search"]}
+{"id": "r076", "text": "/mail work: unread", "lang": "en", "form": "slash", "expect": ["mail_search"]}
+{"id": "r077", "text": "draft a reply from personal mail to Alex", "lang": "en", "form": "plain", "expect": ["mail_draft", "mail_search"]}
+{"id": "bld01", "text": "/build a todo web app with login", "lang": "en", "form": "slash", "expect": ["build_app"]}
+{"id": "bld02", "text": "I have an idea for an expense tracker app, build it end to end", "lang": "en", "form": "plain", "expect": ["build_app"]}
+{"id": "bld03", "text": "use BMAD to build a habit tracker", "lang": "en", "form": "plain", "expect": ["build_app"]}
+{"id": "bld04", "text": "plan and build a React dashboard for my invoices", "lang": "en", "form": "plain", "expect": ["build_app"]}
+{"id": "bld05", "text": "build a complete todo web app from scratch", "lang": "en", "form": "plain", "expect": ["build_app"]}

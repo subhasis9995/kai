@@ -1,0 +1,4 @@
+{"id": "ml001", "text": "emails from @acme.com in the last 7 days about the invoice", "lang": "en", "form": "plain", "expect": ["mail_search"]}
+{"id": "ml002", "text": "show unread mail from alice after 2026-11-01", "lang": "en", "form": "plain", "expect": ["mail_search"]}
+{"id": "ml003", "text": "any email about my flight booking this month?", "lang": "en", "form": "plain", "expect": ["mail_search"]}
+{"id": "ml004", "text": "find the mail with subject quarterly planning", "lang": "en", "form": "plain", "expect": ["mail_search"]}

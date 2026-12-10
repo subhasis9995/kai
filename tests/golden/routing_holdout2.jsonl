@@ -1,0 +1,28 @@
+{"id": "g001", "text": "give me your verdict on Bajaj Finance stock", "lang": "en", "form": "plain", "expect": ["stock_analysis"]}
+{"id": "g002", "text": "what's the Nifty at", "lang": "en", "form": "plain", "expect": ["market_quote", "web_search"]}
+{"id": "g003", "text": "anything new from my manager in the inbox", "lang": "en", "form": "plain", "expect": ["mail_search"]}
+{"id": "g004", "text": "reply to the HR email and say yes", "lang": "en", "form": "plain", "expect": ["mail_draft"]}
+{"id": "g005", "text": "what meetings do I have this week", "lang": "en", "form": "plain", "expect": ["cal_list"]}
+{"id": "g006", "text": "is there a gap in my calendar on Monday for lunch", "lang": "en", "form": "plain", "expect": ["cal_find_free", "cal_list"]}
+{"id": "g007", "text": "cheapest way to get from Delhi to Jaipur", "lang": "en", "form": "plain", "expect": ["web_search"]}
+{"id": "g008", "text": "who won the election in Bihar", "lang": "en", "form": "plain", "expect": ["web_search"]}
+{"id": "g009", "text": "what did I say my sister's name was", "lang": "en", "form": "plain", "expect": ["recall_memory"]}
+{"id": "g010", "text": "look in my pdfs for the warranty period", "lang": "en", "form": "plain", "expect": ["search_docs"]}
+{"id": "g011", "text": "I need to remember to renew my passport", "lang": "en", "form": "plain", "expect": ["todo_add"]}
+{"id": "g012", "text": "each weekday at 9 send me the top AI news", "lang": "en", "form": "plain", "expect": ["routine_create"]}
+{"id": "g013", "text": "alert me if bitcoin goes above 1 lakh", "lang": "en", "form": "plain", "expect": ["watch_create"]}
+{"id": "g014", "text": "where did most of my money go in September", "lang": "en", "form": "plain", "expect": ["fin_summary"]}
+{"id": "g015", "text": "log in to my bank website and download the statement", "lang": "en", "form": "plain", "expect": ["browser_run"]}
+{"id": "g016", "text": "add type hints to the utils module in my repo", "lang": "en", "form": "plain", "expect": ["delegate", "code_task"]}
+{"id": "g017", "text": "create a picture of a sunset over the Ganges", "lang": "en", "form": "plain", "expect": ["image_generate"]}
+{"id": "g018", "text": "did the stock review I asked for finish", "lang": "en", "form": "plain", "expect": ["task_status"]}
+{"id": "g019", "text": "what new open source AI tools should I try", "lang": "en", "form": "plain", "expect": ["explore_ideas", "idea_list", "web_search"]}
+{"id": "g020", "text": "hey there", "lang": "en", "form": "plain", "expect": ["reply"]}
+{"id": "g021", "text": "how do vaccines work", "lang": "en", "form": "plain", "expect": ["reply"]}
+{"id": "g022", "text": "thanks a lot", "lang": "en", "form": "plain", "expect": ["reply"]}
+{"id": "g023", "text": "ইনফোসিস শেয়ারের এখন দর কত", "lang": "bn", "form": "plain", "expect": ["market_quote"]}
+{"id": "g024", "text": "দিল্লি থেকে জয়পুর বাস আছে?", "lang": "bn", "form": "plain", "expect": ["web_search"]}
+{"id": "g025", "text": "আমার ইমেইলে ব্যাংকের কোনো চিঠি আছে?", "lang": "bn", "form": "plain", "expect": ["mail_search"]}
+{"id": "g026", "text": "প্রতি রবিবার আমার খরচের হিসাব পাঠাও", "lang": "bn", "form": "plain", "expect": ["routine_create"]}
+{"id": "g027", "text": "হ্যালো, কেমন আছো", "lang": "bn", "form": "plain", "expect": ["reply"]}
+{"id": "g028", "text": "গত মাসে কোথায় সবচেয়ে বেশি টাকা খরচ হয়েছে", "lang": "bn", "form": "plain", "expect": ["fin_summary"]}

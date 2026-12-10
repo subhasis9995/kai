@@ -1,0 +1,15 @@
+{"id": "r001", "text": "do a deep research on the EV battery market in India", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r002", "text": "deep research on quantum error correction", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r003", "text": "competitor analysis of Notion", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r004", "text": "give me a competitive analysis of Zomato vs Swiggy", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r005", "text": "tell me everything about CRISPR gene editing", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r006", "text": "I want to know everything about black holes", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r007", "text": "PhD level research on transformer attention", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r008", "text": "do a literature review of diffusion models", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r009", "text": "research the state of the art in battery recycling", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r010", "text": "research solid state batteries", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r011", "text": "can you do some research on vector databases", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r012", "text": "do a deep dive into Rust async runtimes", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r013", "text": "market research for a fitness app in Kolkata", "lang": "en", "form": "plain", "expect": ["deep_research"]}
+{"id": "r014", "text": "গভীর গবেষণা করো কোয়ান্টাম কম্পিউটিং নিয়ে", "lang": "bn", "form": "plain", "expect": ["deep_research"]}
+{"id": "r015", "text": "এআই চিপ বাজার নিয়ে রিসার্চ করো", "lang": "bn", "form": "plain", "expect": ["deep_research"]}
