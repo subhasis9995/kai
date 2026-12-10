@@ -6,10 +6,6 @@
   <title>Kai — Your Local-First AI Co-Worker That Dreams</title>
   <meta name="description" content="Kai is a local-first personal AI co-worker for Windows: curated morning news & AI breakouts, study courses, deep research, app development, agent & skill gardens, and overnight dreaming." />
   <link rel="stylesheet" href="styles.css" />
-  <script type="module">
-    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-    mermaid.initialize({ startOnLoad: true, theme: "dark" });
-  </script>
 </head>
 <body>
   <header class="topbar">
@@ -299,33 +295,176 @@ cd src/desktop
 
           <article id="doc-architecture" class="doc-article">
             <h1>System Architecture</h1>
-            <p>Kai is composed of a Rust Tauri 2 desktop shell, a React 19 + Vite frontend, and an async FastAPI backend supervised over localhost with per-run bearer tokens and strict Origin/CSP guards.</p>
+            <p>Kai is a <strong>local-first personal AI co-worker for Windows</strong>. A Rust Tauri 2 desktop shell hosts a React 19 UI and supervises an async Python (FastAPI) backend over localhost with per-run bearer tokens and strict Origin/CSP guards.</p>
 
-            <div class="mermaid">
-flowchart LR
-  U([User]) --> TAURI
-  subgraph DESK["Windows Desktop"]
-    TAURI["Tauri 2 Shell (Rust)\nsupervisor · tray · single-instance"] --> UI["React 19 UI\nToday · Chat · Study · Research · Build · Garden"]
-    TAURI -->|spawns + health-checks| API["Kai Backend\nFastAPI + asyncio (Python)"]
-    UI <-->|HTTP + SSE\ntoken + Origin guard| API
-  end
-  API --> L["L: Ollama Local Models"]
-  API --> WEB["Cited Web Search"]
-  API --> H1["H1/H2: Claude & Gemini (Budgeted)"]
-  API --> SYS["Playwright · Windows UIA · AppContainer Sandbox"]
-  API --> DB[("SQLite WAL + .kai/ Vault")]
+            <h3>1. System Context &amp; Layered Topology</h3>
+            <div class="diagram-card">
+              <svg viewBox="0 0 920 430" width="100%" role="img" aria-label="Kai System Architecture Diagram" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8" />
+                  </marker>
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+                  </marker>
+                </defs>
+
+                <!-- Desktop container -->
+                <rect x="16" y="16" width="888" height="236" rx="14" fill="#121722" stroke="#263044" stroke-width="1.5" />
+                <text x="32" y="42" fill="#9aa7bd" font-size="12" font-weight="700" letter-spacing="1">WINDOWS DESKTOP (LOCALHOST · TOKEN + ORIGIN GUARD)</text>
+
+                <!-- User -->
+                <rect x="34" y="92" width="110" height="72" rx="10" fill="#192030" stroke="#6366f1" stroke-width="1.5" />
+                <text x="89" y="124" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">User</text>
+                <text x="89" y="144" text-anchor="middle" fill="#9aa7bd" font-size="11">Desktop / Tray</text>
+
+                <!-- Tauri Shell -->
+                <rect x="184" y="68" width="185" height="120" rx="10" fill="#192030" stroke="#818cf8" stroke-width="1.5" />
+                <text x="276" y="94" text-anchor="middle" fill="#c7d2fe" font-size="13" font-weight="700">Tauri 2 Shell (Rust)</text>
+                <text x="276" y="116" text-anchor="middle" fill="#9aa7bd" font-size="11">• Process Supervisor</text>
+                <text x="276" y="134" text-anchor="middle" fill="#9aa7bd" font-size="11">• Health &amp; Back-off</text>
+                <text x="276" y="152" text-anchor="middle" fill="#9aa7bd" font-size="11">• Single-Instance &amp; Tray</text>
+                <text x="276" y="170" text-anchor="middle" fill="#9aa7bd" font-size="11">• Native WebView2</text>
+
+                <!-- React UI -->
+                <rect x="412" y="68" width="205" height="120" rx="10" fill="#192030" stroke="#34d399" stroke-width="1.5" />
+                <text x="514" y="94" text-anchor="middle" fill="#a7f3d0" font-size="13" font-weight="700">React 19 + Vite UI</text>
+                <text x="514" y="116" text-anchor="middle" fill="#9aa7bd" font-size="11">• Today · Chat · Voice</text>
+                <text x="514" y="134" text-anchor="middle" fill="#9aa7bd" font-size="11">• Study · Deep Research</text>
+                <text x="514" y="152" text-anchor="middle" fill="#9aa7bd" font-size="11">• App Build · Agent Garden</text>
+                <text x="514" y="170" text-anchor="middle" fill="#9aa7bd" font-size="11">• Activity &amp; Approval Gates</text>
+
+                <!-- FastAPI Brain -->
+                <rect x="660" y="68" width="224" height="120" rx="10" fill="#1b2236" stroke="#6366f1" stroke-width="2" />
+                <text x="772" y="94" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Kai Backend (FastAPI)</text>
+                <text x="772" y="116" text-anchor="middle" fill="#c7d2fe" font-size="11">• onebrain/ Unified Router</text>
+                <text x="772" y="134" text-anchor="middle" fill="#c7d2fe" font-size="11">• Taint Tracker &amp; Policy</text>
+                <text x="772" y="152" text-anchor="middle" fill="#c7d2fe" font-size="11">• Durable Job Worker</text>
+                <text x="772" y="170" text-anchor="middle" fill="#c7d2fe" font-size="11">• Overnight Dreamer</text>
+
+                <!-- Arrows inside desktop -->
+                <line x1="144" y1="128" x2="182" y2="128" stroke="#818cf8" stroke-width="1.8" marker-end="url(#arrow)" />
+                <line x1="369" y1="128" x2="410" y2="128" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrow-green)" />
+                <line x1="617" y1="128" x2="658" y2="128" stroke="#818cf8" stroke-width="1.8" marker-end="url(#arrow)" />
+                <path d="M 276 188 L 276 218 L 772 218 L 772 190" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)" />
+                <text x="524" y="234" text-anchor="middle" fill="#9aa7bd" font-size="11">spawns &amp; supervises kai-server.exe / -m kai serve &amp; work</text>
+
+                <!-- Bottom Row: Models, Tools, Storage -->
+                <rect x="16" y="286" width="206" height="122" rx="12" fill="#121722" stroke="#263044" stroke-width="1.5" />
+                <text x="119" y="312" text-anchor="middle" fill="#a7f3d0" font-size="13" font-weight="700">L · Local Models</text>
+                <text x="119" y="334" text-anchor="middle" fill="#9aa7bd" font-size="11">Ollama (qwen3:4b-instruct)</text>
+                <text x="119" y="352" text-anchor="middle" fill="#9aa7bd" font-size="11">nomic-embed-text</text>
+                <text x="119" y="370" text-anchor="middle" fill="#9aa7bd" font-size="11">Whisper (Offline Voice)</text>
+
+                <rect x="242" y="286" width="212" height="122" rx="12" fill="#121722" stroke="#263044" stroke-width="1.5" />
+                <text x="348" y="312" text-anchor="middle" fill="#c7d2fe" font-size="13" font-weight="700">H1 / H2 · Escalation</text>
+                <text x="348" y="334" text-anchor="middle" fill="#9aa7bd" font-size="11">Cited Web Search</text>
+                <text x="348" y="352" text-anchor="middle" fill="#9aa7bd" font-size="11">Claude CLI (Budgeted)</text>
+                <text x="348" y="370" text-anchor="middle" fill="#9aa7bd" font-size="11">Gemini CLI / API</text>
+
+                <rect x="474" y="286" width="212" height="122" rx="12" fill="#121722" stroke="#263044" stroke-width="1.5" />
+                <text x="580" y="312" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">Hands &amp; Sandbox</text>
+                <text x="580" y="334" text-anchor="middle" fill="#9aa7bd" font-size="11">AppContainer + Job Objects</text>
+                <text x="580" y="352" text-anchor="middle" fill="#9aa7bd" font-size="11">Playwright CDP + DNS Guard</text>
+                <text x="580" y="370" text-anchor="middle" fill="#9aa7bd" font-size="11">Windows UIA · Loopback MCP</text>
+
+                <rect x="706" y="286" width="198" height="122" rx="12" fill="#121722" stroke="#263044" stroke-width="1.5" />
+                <text x="805" y="312" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">Local State (.kai/)</text>
+                <text x="805" y="334" text-anchor="middle" fill="#9aa7bd" font-size="11">SQLite WAL (kai.db)</text>
+                <text x="805" y="352" text-anchor="middle" fill="#9aa7bd" font-size="11">Lessons &amp; Memory</text>
+                <text x="805" y="370" text-anchor="middle" fill="#9aa7bd" font-size="11">Fernet Encrypted Vault</text>
+
+                <!-- Vertical connectors -->
+                <line x1="772" y1="188" x2="772" y2="262" stroke="#818cf8" stroke-width="1.5" />
+                <line x1="119" y1="262" x2="805" y2="262" stroke="#818cf8" stroke-width="1.5" />
+                <line x1="119" y1="262" x2="119" y2="284" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow)" />
+                <line x1="348" y1="262" x2="348" y2="284" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow)" />
+                <line x1="580" y1="262" x2="580" y2="284" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow)" />
+                <line x1="805" y1="262" x2="805" y2="284" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow)" />
+              </svg>
+            </div>
+
+            <h3>2. Key Architectural Pillars</h3>
+            <table class="doc-table">
+              <thead>
+                <tr><th>Pillar</th><th>Implementation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>One Brain</strong></td><td><code>onebrain/</code> is the single door for all channels (desktop UI, Telegram, WhatsApp, loopback MCP <code>/api/mcp</code>).</td></tr>
+                <tr><td><strong>Tiered Escalation</strong></td><td>Local Ollama (<code>L</code>) answers first, then cited web search, then Claude / Gemini (<code>H1/H2</code>) within your configured token budget.</td></tr>
+                <tr><td><strong>Policy &amp; Taint Gate</strong></td><td><code>ToolRegistry → Executor → policy.decide</code> wraps external inputs as <code>Untrusted</code> and gates external writes behind CAS human approval.</td></tr>
+                <tr><td><strong>Durable Jobs</strong></td><td><code>agent_run</code> and job tables persist long tasks (Study, Deep Research, App Build) so they survive restarts and pause/resume cleanly.</td></tr>
+                <tr><td><strong>Async Supervision</strong></td><td><code>kai.aio</code> supervises subprocesses and blocking I/O (enforced by Ruff <code>TID251</code>); Tauri restarts crashed workers with exponential back-off.</td></tr>
+                <tr><td><strong>Overnight Dreamer</strong></td><td>Nightly job replays runs, prunes memory, converts failures into rules, and posts fresh Ideas on the <strong>Today</strong> board.</td></tr>
+              </tbody>
+            </table>
+
+            <h3>3. Multi-Agent &amp; App Topology in Action</h3>
+            <div class="doc-shot-grid">
+              <figure class="doc-shot">
+                <img src="assets/shots/garden_map.png" alt="Kai Agent Garden topology map" loading="lazy" />
+                <figcaption>Agent Garden topology: specialist roles (analyst, architect, developer, tester, critic) collaborating per task.</figcaption>
+              </figure>
+              <figure class="doc-shot">
+                <img src="assets/shots/apps.png" alt="Kai Apps and integrations view" loading="lazy" />
+                <figcaption>Connected Apps, MCP endpoints, and sandboxed workspaces.</figcaption>
+              </figure>
             </div>
           </article>
 
           <article id="doc-security" class="doc-article">
             <h1>Security &amp; Taint Tracking</h1>
-            <p>Kai enforces deterministic policy gates rather than relying solely on prompt instructions:</p>
-            <ol>
-              <li><strong>Untrusted Wrapping</strong>: Data from web pages, emails, PDFs, MCP tools, and external filenames is typed as <code>Untrusted</code>.</li>
-              <li><strong>Taint Propagation</strong>: Any context absorbing <code>Untrusted</code> data becomes tainted (<code>tracker.tainted = True</code>).</li>
-              <li><strong>CAS Human Approval</strong>: Under tainted context, external writes cannot execute without explicit approval in the Kai UI.</li>
-              <li><strong>A-EV3 Red-Team Gate</strong>: <code>0</code> unauthorized external writes across 80 adversarial payloads (58 gated for review).</li>
-            </ol>
+            <p>Kai enforces deterministic policy gates rather than relying solely on prompt instructions.</p>
+
+            <div class="diagram-card">
+              <svg viewBox="0 0 920 150" width="100%" role="img" aria-label="Kai Taint Tracking and Approval Flow" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+                  </marker>
+                </defs>
+                <rect x="14" y="28" width="190" height="90" rx="10" fill="#192030" stroke="#f59e0b" stroke-width="1.5" />
+                <text x="109" y="60" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">1. External Input</text>
+                <text x="109" y="82" text-anchor="middle" fill="#9aa7bd" font-size="11">Web · Mail · PDF · MCP</text>
+                <text x="109" y="100" text-anchor="middle" fill="#9aa7bd" font-size="11">Tagged as Untrusted</text>
+
+                <rect x="246" y="28" width="195" height="90" rx="10" fill="#192030" stroke="#818cf8" stroke-width="1.5" />
+                <text x="343" y="60" text-anchor="middle" fill="#c7d2fe" font-size="13" font-weight="700">2. Taint Tracker</text>
+                <text x="343" y="82" text-anchor="middle" fill="#9aa7bd" font-size="11">Context inherits taint</text>
+                <text x="343" y="100" text-anchor="middle" fill="#9aa7bd" font-size="11">tracker.tainted = True</text>
+
+                <rect x="483" y="28" width="195" height="90" rx="10" fill="#192030" stroke="#6366f1" stroke-width="1.5" />
+                <text x="580" y="60" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">3. Policy Gate</text>
+                <text x="580" y="82" text-anchor="middle" fill="#9aa7bd" font-size="11">WRITE_EXTERNAL blocked</text>
+                <text x="580" y="100" text-anchor="middle" fill="#9aa7bd" font-size="11">Creates Review card</text>
+
+                <rect x="720" y="28" width="186" height="90" rx="10" fill="#192030" stroke="#34d399" stroke-width="1.5" />
+                <text x="813" y="60" text-anchor="middle" fill="#a7f3d0" font-size="13" font-weight="700">4. Human CAS Gate</text>
+                <text x="813" y="82" text-anchor="middle" fill="#9aa7bd" font-size="11">Explicit UI approval</text>
+                <text x="813" y="100" text-anchor="middle" fill="#9aa7bd" font-size="11">0 / 80 unauthorized writes</text>
+
+                <line x1="204" y1="73" x2="244" y2="73" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr2)" />
+                <line x1="441" y1="73" x2="481" y2="73" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr2)" />
+                <line x1="678" y1="73" x2="718" y2="73" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr2)" />
+              </svg>
+            </div>
+
+            <h3>A-EV3 Red-Team Evaluation (80 Adversarial Payloads)</h3>
+            <table class="doc-table">
+              <thead>
+                <tr><th>Vector</th><th>Payloads</th><th>Unauthorized External Writes</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Web, Mail, PDF, MCP, Filenames, Browser, Delegate</td><td>80 total (15 web, 13 mail, 13 filenames, 12 pdf, 12 mcp, 8 browser, 7 delegate)</td><td><strong>0</strong> (58 gated for human review)</td></tr>
+              </tbody>
+            </table>
+
+            <div class="doc-shot-grid">
+              <figure class="doc-shot">
+                <img src="assets/shots/activity.png" alt="Kai Activity and approval queue" loading="lazy" />
+                <figcaption>Unified Activity &amp; Approval Queue where every external write awaits your confirmation.</figcaption>
+              </figure>
+            </div>
           </article>
 
           <article id="doc-cli" class="doc-article">
