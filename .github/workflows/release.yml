@@ -20,7 +20,7 @@ jobs:
       - name: Set up uv & Python
         uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
           enable-cache: true
 
       - name: Install Python dependencies (with dev extras)
@@ -67,10 +67,10 @@ jobs:
         run: pnpm build
 
       - name: Run Python fast unit tests
-        run: uv run python src/tools/test_lane.py fast
+        run: .venv\Scripts\python.exe src/tools/test_lane.py fast
 
       - name: Bundle Python server (PyInstaller)
-        run: uv run python src/tools/build_server.py
+        run: .venv\Scripts\python.exe src/tools/build_server.py
 
       - name: Build Tauri NSIS installer
         working-directory: src/desktop
