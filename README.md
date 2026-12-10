@@ -56,17 +56,28 @@ See `docs/guides/setup.md` for full details.
    # 1. Bundle the Python backend -> build/server/kai-server/kai-server.exe
    .venv\Scripts\python src/tools/build_server.py
 
-   # 2. Build the Tauri desktop executable -> src/desktop/target/release/kai.exe
+   # 2. Build the Tauri desktop executable or NSIS installer
    cd src/desktop
-   cargo build --release           # or `cargo tauri build` for the NSIS installer
+   cargo build --release                      # -> src/desktop/target/release/kai.exe
+   ..\ui\node_modules\.bin\tauri.cmd build    # -> src/desktop/target/release/bundle/nsis/Kai_0.1.0_x64-setup.exe
    ```
 
 ## Use it
+
+### Option 1: Windows Installer (Recommended for end users)
+1. Download `Kai_*_x64-setup.exe` from **GitHub Releases** (or build it locally at `src/desktop/target/release/bundle/nsis/Kai_0.1.0_x64-setup.exe`).
+2. Double-click the installer (installs to `%LOCALAPPDATA%\Kai\`, no admin required; if Windows SmartScreen prompts, click **More info → Run anyway**).
+3. Launch **Kai** from the Start Menu or `%LOCALAPPDATA%\Kai\kai.exe`.
+   - Kai starts even without Ollama installed (you can use cloud API keys/CLIs in Settings, or install Ollama later for local models).
+   - Closing the window minimizes Kai to the system tray; right-click the tray icon → **Quit** to exit completely.
+   - To uninstall, use Windows **Settings → Apps → Installed apps** or run `%LOCALAPPDATA%\Kai\uninstall.exe`.
+
+### Option 2: From Source (`launch-desktop.bat` / CLI)
 ```powershell
+launch-desktop.bat                         # starts Ollama if down and opens the built desktop app (kai.exe)
+cd src/desktop && ..\ui\node_modules\.bin\tauri.cmd dev  # native desktop window in dev mode (build ui first: cd src/ui && pnpm build)
 .venv\Scripts\python -m kai serve        # headless server + worker; the UI refuses plain browsers (KAI_ALLOW_BROWSER=1 for dev/e2e only)
 .venv\Scripts\python -m kai autostart on # start with Windows (or Settings > General > Start with Windows)
-launch-desktop.bat                         # starts Ollama if down and opens the Kai desktop app (requires built desktop exe)
-cd src/desktop && cargo tauri dev          # native desktop window in dev mode (build ui first: cd src/ui && pnpm build)
 ```
 First run: open **Settings > Profile** (name, city, English/Bengali, briefing time). The morning brief (news for your city,
 India politics/business/tech, AI research) is built at that time, or at login if the PC was off; **Refresh brief** on Today.
