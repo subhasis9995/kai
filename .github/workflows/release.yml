@@ -50,13 +50,21 @@ jobs:
         with:
           workspaces: src/desktop
 
-      - name: Run UI typecheck, lint, unit tests & build
+      - name: Run UI typecheck
         working-directory: src/ui
-        run: |
-          pnpm typecheck
-          pnpm lint
-          pnpm test
-          pnpm build
+        run: pnpm typecheck
+
+      - name: Run UI lint
+        working-directory: src/ui
+        run: pnpm lint
+
+      - name: Run UI unit tests
+        working-directory: src/ui
+        run: pnpm test
+
+      - name: Build frontend UI
+        working-directory: src/ui
+        run: pnpm build
 
       - name: Run Python fast unit tests
         run: uv run python src/tools/test_lane.py fast
