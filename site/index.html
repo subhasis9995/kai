@@ -176,36 +176,140 @@
 
         <div class="slides-viewport" tabindex="0" id="slides-viewport">
           <figure class="slide active">
-            <img src="assets/slides/slide-01.png" alt="Slide 1: Kai — An AI co-worker that lives on your own PC" />
-            <figcaption>1 / 8 · Kai keeps working after the chat ends.</figcaption>
+            <div class="slide-split">
+              <div class="slide-media">
+                <img src="assets/slides/slide-01.png" alt="Slide 1: Kai — An AI co-worker that lives on your own PC" />
+              </div>
+              <div class="slide-notes">
+                <span class="slide-badge">Slide 1 / 8 · Overview</span>
+                <h2>An AI Co-Worker That Lives on Your PC</h2>
+                <p>Most assistants answer a question and forget you. Kai stays running locally on your Windows workstation and keeps working after the chat ends.</p>
+                <ul>
+                  <li><strong>Local-first storage</strong>: Memory, SQLite WAL, lessons, and documents live in <code>.kai/</code>.</li>
+                  <li><strong>Curated Today feed</strong>: Morning news for your city, tech/business, and latest AI breakouts worth learning.</li>
+                  <li><strong>Overnight Dreamer</strong>: Tidies memory and wakes up with fresh Ideas.</li>
+                </ul>
+              </div>
+            </div>
           </figure>
           <figure class="slide">
-            <img src="assets/slides/slide-02.png" alt="Slide 2: Chat — local model first, cited search, Claude only when needed" />
-            <figcaption>2 / 8 · Chat: local model first, cited web search next, Claude only when needed. English + Bengali, voice.</figcaption>
+            <div class="slide-split">
+              <div class="slide-media">
+                <img src="assets/slides/slide-02.png" alt="Slide 2: Chat — local model first, cited search, Claude only when needed" />
+              </div>
+              <div class="slide-notes">
+                <span class="slide-badge">Slide 2 / 8 · Chat &amp; Voice</span>
+                <h2>Local Model First. Cited Search. Budgeted Escalation.</h2>
+                <p>Chat in English or Bengali, by text or offline Whisper voice, without burning cloud tokens on routine questions.</p>
+                <ul>
+                  <li><strong>Tier L (Ollama)</strong>: Answers locally first (<code>qwen3:4b-instruct</code>).</li>
+                  <li><strong>Web Search</strong>: Grounds answers with numbered source chips.</li>
+                  <li><strong>Tier H1/H2</strong>: Escalates to Claude or Gemini only when needed within your budget.</li>
+                </ul>
+              </div>
+            </div>
           </figure>
           <figure class="slide">
-            <img src="assets/slides/slide-03.png" alt="Slide 3: Study and Deep Research" />
-            <figcaption>3 / 8 · Study &amp; Deep Research: researched courses and pause/resume cited reports.</figcaption>
+            <div class="slide-split">
+              <div class="slide-media">
+                <img src="assets/slides/slide-03.png" alt="Slide 3: Study and Deep Research" />
+              </div>
+              <div class="slide-notes">
+                <span class="slide-badge">Slide 3 / 8 · Study &amp; Research</span>
+                <h2>Researched Courses &amp; Durable Deep Research</h2>
+                <p>Turn any AI breakout or technical topic into a structured learning plan or a cited investigation.</p>
+                <ul>
+                  <li><strong>Study</strong>: Say <em>"I want to study X"</em> for lessons, diagrams, quizzes, and flashcards.</li>
+                  <li><strong>Deep Research</strong>: Plans, gathers evidence, and writes cited reports.</li>
+                  <li><strong>Pause &amp; Resume</strong>: Long jobs persist across restarts—pause, resume, or go deeper anytime.</li>
+                </ul>
+              </div>
+            </div>
           </figure>
           <figure class="slide">
-            <img src="assets/slides/slide-04.png" alt="Slide 4: App Development with approval gates" />
-            <figcaption>4 / 8 · App Development: brief to PRD to architecture to build to verify, with approval gates.</figcaption>
+            <div class="slide-split">
+              <div class="slide-media">
+                <img src="assets/slides/slide-04.png" alt="Slide 4: App Development with approval gates" />
+              </div>
+              <div class="slide-notes">
+                <span class="slide-badge">Slide 4 / 8 · App Development</span>
+                <h2>From Brief to Verified Software With Approval Gates</h2>
+                <p>Kai structures software delivery like an engineering team, with human checkpoints before every major step.</p>
+                <ul>
+                  <li><strong>Full Lifecycle</strong>: Brief → PRD → Architecture → Stories → Build → Verify → Deliver.</li>
+                  <li><strong>Approval Gates</strong>: Review plans and diffs before execution proceeds.</li>
+                  <li><strong>AppContainer Sandbox</strong>: Kernel-enforced zero-network workspace on Windows.</li>
+                </ul>
+              </div>
+            </div>
           </figure>
           <figure class="slide">
-            <img src="assets/slides/slide-05.png" alt="Slide 5: Agent Garden" />
-            <figcaption>5 / 8 · Agent Garden: specialist roles teaming up per task.</figcaption>
+            <div class="slide-split">
+              <div class="slide-media">
+                <img src="assets/slides/slide-05.png" alt="Slide 5: Agent Garden" />
+              </div>
+              <div class="slide-notes">
+                <span class="slide-badge">Slide 5 / 8 · Agent Garden</span>
+                <h2>Specialist Agents Teaming Up Per Task</h2>
+                <p>Instead of one generic prompt, Kai orchestrates focused roles that collaborate and cross-check each other.</p>
+                <ul>
+                  <li><strong>Built-in Roles</strong>: Analyst, Architect, Developer, Tester, Critic, and Researcher.</li>
+                  <li><strong>Visible Topology</strong>: Inspect how agents hand off work on the Agent Garden map.</li>
+                  <li><strong>Custom Teams</strong>: Compose or tune teams for recurring workflows.</li>
+                </ul>
+              </div>
+            </div>
           </figure>
           <figure class="slide">
-            <img src="assets/slides/slide-06.png" alt="Slide 6: Skill Garden" />
-            <figcaption>6 / 8 · Skill Garden: create skills from chat; nothing goes live until you approve.</figcaption>
+            <div class="slide-split">
+              <div class="slide-media">
+                <img src="assets/slides/slide-06.png" alt="Slide 6: Skill Garden" />
+              </div>
+              <div class="slide-notes">
+                <span class="slide-badge">Slide 6 / 8 · Skill Garden</span>
+                <h2>Create Skills From Chat — You Control What Goes Live</h2>
+                <p>Teach Kai new repeatable workflows directly from conversation, with versioned diffs and rollback.</p>
+                <ul>
+                  <li><strong>Chat-to-Skill</strong>: Draft a skill from a task you just ran.</li>
+                  <li><strong>Human Gate</strong>: Nothing goes live until you review and approve it.</li>
+                  <li><strong>Versioned Registry</strong>: Compare diffs and roll back anytime.</li>
+                </ul>
+              </div>
+            </div>
           </figure>
           <figure class="slide">
-            <img src="assets/slides/slide-07.png" alt="Slide 7: Automation and Policy Engine" />
-            <figcaption>7 / 8 · Automation: routines, watches, mail, calendar, MCP, browser agent behind a policy engine.</figcaption>
+            <div class="slide-split">
+              <div class="slide-media">
+                <img src="assets/slides/slide-07.png" alt="Slide 7: Automation and Policy Engine" />
+              </div>
+              <div class="slide-notes">
+                <span class="slide-badge">Slide 7 / 8 · Automation &amp; Policy</span>
+                <h2>Works While You Don't — Behind a Policy Engine</h2>
+                <p>Connect routines, watches, mail, calendar, browser automation, and MCP tools safely.</p>
+                <ul>
+                  <li><strong>Hands &amp; Channels</strong>: Gmail/IMAP, Calendar, Playwright CDP, Windows UIA, Loopback MCP.</li>
+                  <li><strong>Taint Tracking</strong>: External inputs are tagged <code>Untrusted</code> automatically.</li>
+                  <li><strong>CAS Approval</strong>: 0 unauthorized external writes across 80 red-team payloads.</li>
+                </ul>
+              </div>
+            </div>
           </figure>
           <figure class="slide">
-            <img src="assets/slides/slide-08.png" alt="Slide 8: The Dream" />
-            <figcaption>8 / 8 · The Dream: overnight Kai replays the day, prunes memory, learns from failures, and wakes up with ideas.</figcaption>
+            <div class="slide-split">
+              <div class="slide-media">
+                <img src="assets/slides/slide-08.png" alt="Slide 8: The Dream" />
+              </div>
+              <div class="slide-notes">
+                <span class="slide-badge">Slide 8 / 8 · The Dream</span>
+                <h2>Every Night Kai Dreams — And Wakes Up Smarter</h2>
+                <p>While your PC rests, Kai consolidates what happened today into tomorrow's improvements.</p>
+                <ul>
+                  <li><strong>Replay &amp; Prune</strong>: Replays the day's runs and tidies stale working memory.</li>
+                  <li><strong>Learn From Failures</strong>: Converts mistakes into durable rules and lessons.</li>
+                  <li><strong>Morning Ideas</strong>: Leaves fresh, actionable Ideas waiting on your <strong>Today</strong> board.</li>
+                </ul>
+              </div>
+            </div>
           </figure>
         </div>
 
