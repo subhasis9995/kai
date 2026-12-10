@@ -50,20 +50,16 @@ jobs:
         with:
           workspaces: src/desktop
 
-      - name: Run Python unit tests
-        # test_verify_progress.py currently fails collection (`No module named 'tools'`); remove --ignore once fixed.
-        run: uv run pytest --ignore=tests/test_verify_progress.py
-
-      - name: Run UI typecheck, lint & unit tests
+      - name: Run UI typecheck, lint, unit tests & build
         working-directory: src/ui
         run: |
           pnpm typecheck
           pnpm lint
           pnpm test
+          pnpm build
 
-      - name: Build frontend UI
-        working-directory: src/ui
-        run: pnpm build
+      - name: Run Python fast unit tests
+        run: uv run python src/tools/test_lane.py fast
 
       - name: Bundle Python server (PyInstaller)
         run: uv run python src/tools/build_server.py

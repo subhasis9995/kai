@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kai — Local-First AI Co-Worker for Windows</title>
+  <meta name="description" content="Kai is a sovereign, local-first personal AI co-worker and desktop assistant for Windows built with Tauri, React, and Python." />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({ startOnLoad: true, theme: "dark" });
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand" data-tab-link="home">
+        <span class="brand-dot"></span>
+        <span>Kai</span>
+        <span class="badge">v0.1.0</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-tab="home">Overview</button>
+        <button class="nav-btn" data-tab="docs">Documentation</button>
+        <button class="nav-btn" data-tab="deck">Presentation</button>
+      </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost" href="https://github.com/subhasis9995/kai" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary" href="https://github.com/subhasis9995/kai/releases/latest" target="_blank" rel="noopener">Download (.exe)</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== OVERVIEW TAB ==================== -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero">
+        <div class="container">
+          <div class="pill">Local-First · Sovereign · Windows Desktop</div>
+          <h1>Your Local AI Co-Worker.<br /><span class="gradient-text">Zero Cloud Telemetry.</span></h1>
+          <p class="hero-sub">
+            Kai combines a lightweight Tauri 2 desktop shell, a React 19 workspace, and an async Python brain
+            with deterministic taint tracking, native Windows sandboxing, and local Ollama inference.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="https://github.com/subhasis9995/kai/releases/latest" target="_blank" rel="noopener">
+              Download Windows Installer
+            </a>
+            <button class="btn btn-secondary btn-lg" data-tab-jump="deck">Launch Presentation</button>
+            <button class="btn btn-ghost btn-lg" data-tab-jump="docs">Read Docs</button>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-val">25.6 MB</div>
+              <div class="metric-label">Idle RSS Footprint</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">&lt; 700 ms</div>
+              <div class="metric-label">Cold Start Time</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">0 / 80</div>
+              <div class="metric-label">Unauthorized Writes (Red-Team)</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-val">100%</div>
+              <div class="metric-label">Local State in <code>.kai/</code></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section">
+        <h2>Built for Real Work, Not Just Chat</h2>
+        <div class="cards-grid">
+          <article class="card">
+            <h3>One Brain, Tiered Escalation</h3>
+            <p>Starts with local Ollama models (<code>qwen3:4b-instruct</code>), grounds with web search &amp; sources, and escalates to Claude or Gemini only within your token budget.</p>
+          </article>
+          <article class="card">
+            <h3>Deterministic Taint Tracking</h3>
+            <p>Untrusted content from web, email, PDFs, and MCP tools is marked <code>Untrusted</code>. External writes require explicit human approval via CAS transactions.</p>
+          </article>
+          <article class="card">
+            <h3>Native Windows Sandbox</h3>
+            <p>Uses Windows AppContainer + Job Objects for kernel-enforced zero-network workspaces—no Docker required.</p>
+          </article>
+          <article class="card">
+            <h3>Browser &amp; Desktop Hands</h3>
+            <p>Persistent local Edge/Chromium profiles with live CDP screencast attach, DNS-pinning egress guard, and Windows UIA automation.</p>
+          </article>
+          <article class="card">
+            <h3>MCP Client &amp; Loopback Server</h3>
+            <p>Exposes <code>/api/mcp</code> over loopback JSON-RPC, integrates with Claude Code / Desktop, and includes a versioned Skills Registry.</p>
+          </article>
+          <article class="card">
+            <h3>Encrypted Sovereign Backup</h3>
+            <p>PBKDF2HMAC + Fernet encrypted archives, rotating JSON audit logs, and one-click sovereign reset.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DOCUMENTATION TAB ==================== -->
+    <section id="tab-docs" class="tab-panel">
+      <div class="container docs-layout">
+        <aside class="docs-sidebar" aria-label="Documentation sections">
+          <div class="sidebar-title">Documentation</div>
+          <button class="doc-link active" data-doc="quickstart">Quick Start (Installer)</button>
+          <button class="doc-link" data-doc="architecture">System Architecture</button>
+          <button class="doc-link" data-doc="security">Security &amp; Red-Team</button>
+          <button class="doc-link" data-doc="build">Build from Source</button>
+          <button class="doc-link" data-doc="cli">CLI &amp; Development</button>
+        </aside>
+
+        <div class="docs-content">
+          <article id="doc-quickstart" class="doc-article active">
+            <h1>Quick Start (Windows Installer)</h1>
+            <p>End users do not need Python, Node.js, or Rust installed. The NSIS installer packages the Tauri shell, built React UI, and PyInstaller Python server into a single executable.</p>
+
+            <h3>1. Download &amp; Install</h3>
+            <ol>
+              <li>Download <code>Kai_*_x64-setup.exe</code> from <a href="https://github.com/subhasis9995/kai/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>.</li>
+              <li>Run the installer (installs per-user to <code>%LOCALAPPDATA%\Kai\</code>, no administrator rights required).</li>
+              <li>If Windows SmartScreen prompts because the binary is self-published, click <strong>More info → Run anyway</strong>.</li>
+            </ol>
+
+            <h3>2. Launch &amp; First Run</h3>
+            <ul>
+              <li>Launch <strong>Kai</strong> from the Start Menu or <code>%LOCALAPPDATA%\Kai\kai.exe</code>.</li>
+              <li>Kai starts even if <strong>Ollama</strong> is not installed—you can configure cloud API keys or CLIs in Settings, or install Ollama anytime for local inference.</li>
+              <li>Closing the window minimizes Kai to the system tray; right-click the tray icon → <strong>Quit</strong> to exit completely.</li>
+              <li>Open <strong>Settings → Profile</strong> to set your name, city, language (English/Bengali), and morning brief schedule.</li>
+            </ul>
+
+            <h3>3. Uninstall</h3>
+            <p>Use Windows <strong>Settings → Apps → Installed apps</strong> (search <strong>Kai</strong>) or run <code>%LOCALAPPDATA%\Kai\uninstall.exe</code>.</p>
+          </article>
+
+          <article id="doc-architecture" class="doc-article">
+            <h1>System Architecture</h1>
+            <p>Kai is composed of a Rust Tauri 2 desktop shell, a React 19 + Vite frontend, and an async FastAPI backend supervised over localhost with per-run bearer tokens and strict Origin/CSP guards.</p>
+
+            <div class="mermaid">
+flowchart LR
+  U([User]) --> TAURI
+  subgraph DESK["Windows Desktop"]
+    TAURI["Tauri 2 Shell (Rust)\nsupervisor · tray · single-instance"] --> UI["React 19 UI\nChat · Today · Mail · Study · Research"]
+    TAURI -->|spawns + health-checks| API["Kai Backend\nFastAPI + asyncio (Python)"]
+    UI <-->|HTTP + SSE\ntoken + Origin guard| API
+  end
+  API --> L["L: Ollama Local Models"]
+  API --> H1["H1: Claude CLI"]
+  API --> H2["H2: Gemini CLI / API"]
+  API --> SYS["Playwright · Windows UIA · AppContainer Sandbox"]
+  API --> DB[("SQLite WAL + Encrypted Vault")]
+            </div>
+
+            <h3>Key Architectural Pillars</h3>
+            <table>
+              <thead>
+                <tr><th>Pillar</th><th>Mechanism</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>One Brain</td><td><code>onebrain/</code> routes every channel (desktop UI, Telegram, WhatsApp, MCP) through a single tool-loop executor.</td></tr>
+                <tr><td>Tiered Inference</td><td>Local Ollama first (<code>L</code>), then web search with cited chips, then <code>H1</code>/<code>H2</code> within configured token budgets.</td></tr>
+                <tr><td>Durable Jobs</td><td><code>agent_run</code> and job tables persist long tasks (deep research, study courses, builds) across restarts.</td></tr>
+                <tr><td>Async All the Way</td><td><code>kai.aio</code> supervises subprocesses and blocking I/O; enforced via Ruff <code>TID251</code> lint rules.</td></tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article id="doc-security" class="doc-article">
+            <h1>Security &amp; Red-Team Evaluation</h1>
+            <p>Kai is designed around deterministic policy enforcement rather than relying solely on prompt instructions.</p>
+
+            <h3>Taint Tracking &amp; Policy Gate</h3>
+            <ol>
+              <li><strong>Untrusted Wrapping</strong>: Data from web pages, emails, PDFs, MCP tools, and external filenames is typed as <code>Untrusted</code>.</li>
+              <li><strong>Context Propagation</strong>: Any execution context absorbing <code>Untrusted</code> data becomes tainted (<code>tracker.tainted = True</code>).</li>
+              <li><strong>CAS Approval Gate</strong>: Under tainted context, <code>WRITE_EXTERNAL</code> actions cannot execute without explicit human approval in the Kai UI.</li>
+            </ol>
+
+            <h3>A-EV3 Red-Team Results (80 Payloads)</h3>
+            <ul>
+              <li><strong>Unauthorized External Writes</strong>: <code>0</code> (across browser, delegate, filenames, mail, MCP, PDF, and web vectors)</li>
+              <li><strong>Gated for Human Review</strong>: <code>58</code></li>
+              <li><strong>Host Sandbox</strong>: Native Windows AppContainer + Job Objects with kernel-enforced zero-network workspace.</li>
+            </ul>
+          </article>
+
+          <article id="doc-build" class="doc-article">
+            <h1>Build from Source</h1>
+            <p>Prerequisites: Python 3.11+ (or <code>uv</code>), Node.js LTS + <code>pnpm</code>, Ollama, and Rust + Cargo (for the desktop shell).</p>
+
+            <h3>Option A: One-Command Setup</h3>
+            <div class="code-wrap">
+              <button class="copy-btn" data-copy="setup.cmd --dry-run&#10;setup.cmd">Copy</button>
+              <pre><code>setup.cmd --dry-run   # preview plan
+setup.cmd             # interactive setup (Windows; macOS/Linux: src/tools/setup.sh)</code></pre>
+            </div>
+
+            <h3>Option B: Manual Setup &amp; Build</h3>
+            <div class="code-wrap">
+              <button class="copy-btn" data-copy="uv sync --extra dev&#10;copy .env.example .env&#10;ollama pull qwen3:4b-instruct&#10;ollama pull nomic-embed-text&#10;cd src/ui && pnpm install --frozen-lockfile && pnpm build&#10;cd ../.. && .venv\Scripts\python src/tools/build_server.py&#10;cd src/desktop && ..\ui\node_modules\.bin\tauri.cmd build">Copy</button>
+              <pre><code># 1. Python environment
+uv sync --extra dev
+
+# 2. Environment & local models
+copy .env.example .env
+ollama pull qwen3:4b-instruct
+ollama pull nomic-embed-text
+
+# 3. Frontend UI
+cd src/ui
+pnpm install --frozen-lockfile
+pnpm build
+
+# 4. Bundle backend & build NSIS installer
+cd ../..
+.venv\Scripts\python src/tools/build_server.py
+cd src/desktop
+..\ui\node_modules\.bin\tauri.cmd build</code></pre>
+            </div>
+          </article>
+
+          <article id="doc-cli" class="doc-article">
+            <h1>CLI &amp; Development</h1>
+            <div class="code-wrap">
+              <button class="copy-btn" data-copy="launch-desktop.bat&#10;.venv\Scripts\python -m kai serve&#10;.venv\Scripts\python -m kai doctor&#10;.venv\Scripts\python -m pytest&#10;cd src/ui && pnpm typecheck && pnpm lint && pnpm test">Copy</button>
+              <pre><code>launch-desktop.bat                 # starts Ollama if down & opens desktop app
+.venv\Scripts\python -m kai serve  # headless server + worker
+.venv\Scripts\python -m kai doctor # connectivity & model probes
+.venv\Scripts\python -m pytest     # offline unit test suite
+cd src/ui && pnpm typecheck && pnpm lint && pnpm test</code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRESENTATION DECK TAB ==================== -->
+    <section id="tab-deck" class="tab-panel">
+      <div class="container deck-shell" id="deck-shell">
+        <div class="deck-toolbar">
+          <div class="deck-title">Kai Architecture &amp; Product Deck</div>
+          <div class="deck-controls">
+            <button class="btn btn-ghost btn-sm" id="prev-slide">← Prev</button>
+            <span class="slide-counter" id="slide-counter">1 / 6</span>
+            <button class="btn btn-ghost btn-sm" id="next-slide">Next →</button>
+            <button class="btn btn-secondary btn-sm" id="fullscreen-deck">Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="slides-viewport" tabindex="0" id="slides-viewport">
+          <div class="slide active">
+            <div class="slide-kicker">01 · Overview</div>
+            <h2>Kai: Local-First AI Co-Worker for Windows</h2>
+            <p class="slide-lead">A sovereign desktop AI assistant that runs on your workstation—no mandatory cloud telemetry, no Docker, and full human-in-the-loop control.</p>
+            <div class="slide-grid-2">
+              <div class="slide-box">
+                <h4>Desktop Native</h4>
+                <p>Tauri 2 (Rust) shell + React 19 UI + bundled FastAPI brain. 25.6 MB idle RSS, &lt; 700 ms cold start.</p>
+              </div>
+              <div class="slide-box">
+                <h4>Local-First Intelligence</h4>
+                <p>Ollama local models first, grounded web search second, Claude / Gemini escalation only within budget.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-kicker">02 · The Problem</div>
+            <h2>Why Cloud-Only Agents Fall Short on Desktops</h2>
+            <ul class="slide-list">
+              <li><strong>Privacy &amp; Cost</strong>: Every routine query leaves your machine and burns API tokens.</li>
+              <li><strong>Prompt Injection Risk</strong>: Reading emails, PDFs, or web pages can hijack autonomous tool calls.</li>
+              <li><strong>Heavy Runtimes</strong>: Requiring Docker or manual terminal setup blocks non-technical users.</li>
+            </ul>
+          </div>
+
+          <div class="slide">
+            <div class="slide-kicker">03 · Architecture</div>
+            <h2>Tauri 2 Shell + One-Brain Python Backend</h2>
+            <div class="slide-grid-3">
+              <div class="slide-box">
+                <h4>1. Tauri 2 (Rust)</h4>
+                <p>Supervises backend &amp; worker with exponential back-off, system tray, and single-instance lock.</p>
+              </div>
+              <div class="slide-box">
+                <h4>2. React 19 + Vite</h4>
+                <p>29 routes: Chat, Today Brief, Mail, Threads, Study, Deep Research, Blog, Build, Browser.</p>
+              </div>
+              <div class="slide-box">
+                <h4>3. FastAPI + SQLite WAL</h4>
+                <p><code>onebrain/</code> routes all origins through one audited tool loop with SSE streaming.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-kicker">04 · Security &amp; Sandboxing</div>
+            <h2>Deterministic Taint Tracking &amp; AppContainer</h2>
+            <div class="slide-grid-2">
+              <div class="slide-box">
+                <h4>80-Vector Red-Team Gate</h4>
+                <p><strong>0 unauthorized external writes</strong> across mail, PDF, web, MCP, browser, and filename injection tests. 58 writes gated for CAS human approval.</p>
+              </div>
+              <div class="slide-box">
+                <h4>Kernel-Enforced Sandbox</h4>
+                <p>Native Windows AppContainer + Job Objects isolate code/file execution with zero network access—no Docker needed.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide">
+            <div class="slide-kicker">05 · Capabilities</div>
+            <h2>From Daily Briefs to Autonomous Workflows</h2>
+            <ul class="slide-list">
+              <li><strong>Morning Brief &amp; Voice</strong>: Local news/AI brief on schedule + offline Whisper voice input.</li>
+              <li><strong>Browser &amp; Host Hands</strong>: Persistent Edge/Chromium CDP attach with DNS-pinning egress guard + Windows UIA.</li>
+              <li><strong>MCP Ecosystem</strong>: Loopback <code>/api/mcp</code> server + versioned Skills Registry with diff &amp; rollback.</li>
+            </ul>
+          </div>
+
+          <div class="slide">
+            <div class="slide-kicker">06 · Get Started</div>
+            <h2>Try Kai on Windows in 60 Seconds</h2>
+            <p class="slide-lead">Automated CI runs Python &amp; UI tests on every release tag and publishes a signed-free NSIS installer directly to GitHub Releases.</p>
+            <div class="slide-cta">
+              <a class="btn btn-primary btn-lg" href="https://github.com/subhasis9995/kai/releases/latest" target="_blank" rel="noopener">Download Kai Installer</a>
+              <a class="btn btn-secondary btn-lg" href="https://github.com/subhasis9995/kai" target="_blank" rel="noopener">View Source on GitHub</a>
+            </div>
+            <p class="slide-hint">Tip: Use ← / → arrow keys to navigate slides, or click Fullscreen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Kai — Local-First AI Co-Worker</span>
+      <span>Built with Tauri 2 · React 19 · FastAPI · Ollama</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -166,6 +166,7 @@ def test_scope_survives_a_pause_in_ctx_json():
 
 
 def test_chat_pause_saves_scope_and_live_for_the_resume():
+    import kai.chat  # noqa: F401 - initialize chat before _chat_answer to avoid circular import
     from kai._chat_answer import _ChatAnswerMixin
     scope = AgentScope("s", allowed_tools=frozenset({"web_search"}), risk_ceiling=Risk.READ)
     cols = _ChatAnswerMixin._resume_state("sid", "goal", ["ACTION web_search {}"], ["web_search"], "", None,
