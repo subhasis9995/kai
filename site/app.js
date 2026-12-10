@@ -42,6 +42,7 @@
 
   // Presentation slide deck
   const slides = Array.from(document.querySelectorAll("#slides-viewport .slide"));
+  const thumbs = Array.from(document.querySelectorAll("#slide-thumbs .thumb"));
   const counter = document.getElementById("slide-counter");
   const prevBtn = document.getElementById("prev-slide");
   const nextBtn = document.getElementById("next-slide");
@@ -52,6 +53,7 @@
   function renderSlide(nextIdx) {
     idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
     slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+    thumbs.forEach((t, i) => t.classList.toggle("active", i === idx));
     counter.textContent = `${idx + 1} / ${slides.length}`;
     prevBtn.disabled = idx === 0;
     nextBtn.disabled = idx === slides.length - 1;
@@ -59,6 +61,7 @@
 
   prevBtn.addEventListener("click", () => renderSlide(idx - 1));
   nextBtn.addEventListener("click", () => renderSlide(idx + 1));
+  thumbs.forEach((t) => t.addEventListener("click", () => renderSlide(Number(t.dataset.slide))));
 
   document.addEventListener("keydown", (e) => {
     const deckActive = document.getElementById("tab-deck").classList.contains("active");
